@@ -193,7 +193,8 @@
   function grupos() {
     var g = [["Anglosajones", []], ["Críticos anglosajones", []], ["Europeos", []]];
     PORPESO.forEach(function (a) { g[a.t === "espana" || EUROPEOS[a.id] ? 2 : a.t === "critica" ? 1 : 0][1].push([a.id, a.s]); });
-    g[1][1].sort(function (x, y) { return x[1].localeCompare(y[1], "es"); });
+    var FIJOS = { nbr: -1, wfcc: 1, oaffc: 2, awfj: 3, leja: 4, aafca: 5, bfcc: 6 }; /* el primero y los últimos; el resto, alfabético */
+    g[1][1].sort(function (x, y) { return (FIJOS[x[0]] || 0) - (FIJOS[y[0]] || 0) || x[1].localeCompare(y[1], "es"); });
     return g;
   }
   function peso(a) { var i = PESO.indexOf(a.id); return i < 0 ? 999 : i; }
