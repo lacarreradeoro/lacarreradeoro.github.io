@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /actualizador/
+
+Sitemap: https://lacarreradeoro.github.io/sitemap.xml
