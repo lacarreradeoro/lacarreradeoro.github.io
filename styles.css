@@ -181,10 +181,11 @@ h2{font:500 clamp(2rem,4.6vw,3.7rem)/1.03 var(--display);letter-spacing:-.018em;
   .modes{width:100%}.modes button{flex:1;text-align:center}
   .gala{grid-template-columns:1fr}.gala .state{text-align:left}
   .row{grid-template-columns:1fr;gap:1rem;padding:1.8rem 0}
-  .cards{flex-wrap:nowrap;overflow-x:auto;margin:0 calc(var(--pad)*-1);padding:0 var(--pad) .8rem;scroll-snap-type:x proximity;scroll-padding-left:var(--pad);scrollbar-width:none}
-  .card{flex:0 0 var(--cw);scroll-snap-align:start}
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:1.2rem .75rem;align-items:start}
+  .card,.card.win,.card.pick{width:100%}
   .cards.wall{display:grid;grid-template-columns:1fr 1fr;margin:0;padding:1.6rem 0;gap:1.8rem 1rem}.cards.wall .card{width:100%}
-  .card.win{--cw:178px}.card.pick{--cw:140px}
+  .card strong{font-size:.98rem;margin-top:.45rem}.card small,.card .tag{font-size:.88rem}
+  .cards:not(.wall) .card.win strong{font-size:1.08rem}.cards:not(.wall) .ph{font-size:.95rem;padding:.4rem}
   .boards{grid-template-columns:1fr}
   .prof{grid-template-columns:96px 1fr;gap:1.1rem}.prof h3{font-size:1.6rem}
   .prof .more{grid-column:1/-1}
