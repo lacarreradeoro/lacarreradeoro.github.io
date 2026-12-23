@@ -27,6 +27,8 @@ La web es la raíz de este repositorio y se publica sola en https://lacarreradeo
 - Lo mismo en las técnicas (`fotografia`, `montaje`, `arte`, `musica`, `vestuario`, `maquillaje`, `sonido`, `efectos`): debajo sale la persona nominada, solo el nombre, sin cargo ni productora. Si el premio solo da la película, poner a quien figure en otra gala con `ver` o al responsable del departamento según los créditos.
 - En película internacional (`internacional`, `top5int`) sale debajo solo el país, en español, sin nombres. Es uno por película, el que la presenta a los Oscars (o el principal de la producción si no la presenta nadie), y va en su ficha: `"pais": "Japón"` si es nueva, o `"paises": { "id-pelicula": "Japón" }`, al lado de `films`, si ya existe. Sin país no se acepta.
 - En banda sonora, *Behemoth!* lleva siempre `The Behemoth! Collective`, nunca la lista de compositores.
+- `pelicula` es solo para el premio a la mejor película del año. Una categoría con otro alcance (comedia, cine de mujeres, en inglés, irlandesa, independiente) lleva su propia clave, para que no cuente como mejor película.
+- Calendarios donde mirar fechas y resultados de los críticos sin fecha: Next Best Picture (nextbestpicture.com/awards-calendar-2026-2027/) y Filmotomy (filmotomy.com/2026-2027-awards-season-calendar/).
 
 ## Formato de los cambios
 

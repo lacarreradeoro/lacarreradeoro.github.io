@@ -85,6 +85,11 @@ h2{font:500 clamp(2rem,4.6vw,3.7rem)/1.03 var(--display);letter-spacing:-.018em;
 .modes button[aria-pressed=true]{background:var(--gold);color:#120d05;font-weight:500}
 .picker{padding:0 var(--pad)}
 .chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chips .grp{flex-basis:100%;font:500 1.35rem/1.2 var(--display);color:var(--gold-hi);margin-top:1rem}.chips .grp:first-child{margin-top:0}
+.tally{list-style:none;margin:0;padding:0;columns:2;column-gap:2.4rem;align-self:start}
+.tally li{break-inside:avoid;padding:.4rem 0}
+.tally button{text-align:left;color:inherit}.tally button:hover{color:var(--gold-hi)}
+.tally small{color:var(--mute);font-size:.94rem}.tally b{color:var(--gold-hi);font-weight:500}
 .chips button{border:1px solid var(--line);padding:.42rem .9rem;border-radius:99px;color:var(--mute);transition:border-color .2s,color .2s,background .2s}
 .chips button:hover{border-color:var(--gold);color:var(--text)}
 .chips button[aria-pressed=true]{border-color:var(--gold);background:var(--bg-3);color:var(--gold-hi)}
@@ -183,6 +188,7 @@ h2{font:500 clamp(2rem,4.6vw,3.7rem)/1.03 var(--display);letter-spacing:-.018em;
   .row{grid-template-columns:1fr;gap:1rem;padding:1.8rem 0}
   .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:1.2rem .75rem;align-items:start}
   .card,.card.win,.card.pick{width:100%}
+  .tally{columns:1}
   .cards.wall{display:grid;grid-template-columns:1fr 1fr;margin:0;padding:1.6rem 0;gap:1.8rem 1rem}.cards.wall .card{width:100%}
   .card strong{font-size:.98rem;margin-top:.45rem}.card small,.card .tag{font-size:.88rem}
   .cards:not(.wall) .card.win strong{font-size:1.08rem}.cards:not(.wall) .ph{font-size:.95rem;padding:.4rem}

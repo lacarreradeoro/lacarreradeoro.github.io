@@ -30,7 +30,9 @@
     ves: [["19 de enero", "Anuncio de los nominados"], ["17 de febrero", "Anuncio de los ganadores"]],
     gms: [["19 de enero", "Anuncio de los nominados"], ["21 de febrero", "Anuncio de los ganadores"]],
     sdsa: [["4 de enero", "Anuncio de los nominados"], ["21 de febrero", "Anuncio de los ganadores"]],
-    soc: [["19 de enero", "Anuncio de los nominados"], ["6 de marzo", "Anuncio de los ganadores"]]
+    soc: [["19 de enero", "Anuncio de los nominados"], ["6 de marzo", "Anuncio de los ganadores"]],
+    dorian: [["7 de enero", "Anuncio de los nominados"], ["19 de enero", "Anuncio de los ganadores"]],
+    ofcs: [["11 de enero", "Anuncio de los nominados"], ["25 de enero", "Anuncio de los ganadores"]]
   };
   /* orden y nombre de las categorías comunes a varias galas */
   var CATS = [["pelicula", "Mejor película"], ["direccion", "Mejor dirección"], ["actor", "Mejor actor"], ["actriz", "Mejor actriz"], ["actorsec", "Mejor actor de reparto"], ["actrizsec", "Mejor actriz de reparto"], ["revelacion", "Interpretación revelación"], ["joven", "Intérprete joven"], ["reparto", "Mejor reparto"], ["guionor", "Guion original"], ["guionad", "Guion adaptado"], ["fotografia", "Fotografía"], ["montaje", "Montaje"], ["musica", "Banda sonora"], ["cancion", "Canción"], ["arte", "Diseño de producción"], ["vestuario", "Vestuario"], ["maquillaje", "Maquillaje"], ["sonido", "Sonido"], ["efectos", "Efectos visuales"], ["stunts", "Especialistas"], ["animacion", "Animación"], ["documental", "Documental"], ["internacional", "Película internacional"], ["primera", "Ópera prima / Dirección novel"]];
@@ -38,11 +40,11 @@
 
   /* orden general de las categorías en todas las galas; las que no tenga una gala se saltan */
   var GENERAL = ("pelicula top10 drama comedia top10ind direccion actor actriz protagonista joint actor+ actriz+ comedp actorsec actrizsec secundario actorsec+ actrizsec+ " +
-    "guionor guionad guion libro internacional top5int europea iberoamericana nocatalana coprod fotografia montaje arte musica " +
+    "guionor guionad guion mujerdir pormujer mujerguion libro inglesa irlandesa internacional top5int europea iberoamericana nocatalana coprod fotografia montaje arte musica " +
     "cancion vestuario maquillaje sonido efectos animacion casting " +
-    "documental top5doc reparto usomusica supmus stunts produccion tecnico revelacion revactor revactriz joven jovenm jovenf jovenuk voz mocap interpterror " +
+    "documental docindie top5doc reparto pareja usomusica supmus stunts mujerstunt produccion tecnico revelacion revactor revactriz joven jovenm jovenf jovenuk voz mocap interpterror " +
     "primera primeraint debut debutguion debutdoc prodrev indie ukfilm canfilm candoc canlead cansup genero terror accion remake escena villano animal " +
-    "corto cortouk cortoanim cortodoc scifi familiar lgbtq vision olvidada friedman elainemay cheesesteak honor").split(" ");
+    "corto cortouk cortoanim cortodoc scifi familiar lgbtq vision olvidada personaje sobremujeres igualdad rosie shelly baker morley social friedman elainemay cheesesteak honor").split(" ");
   function rango(k) { var i = GENERAL.indexOf(k); return i < 0 ? 999 : i; }
   CATS.sort(function (x, y) { return rango(x[0]) - rango(y[0]); });
   /* orden propio de los Globos de Oro, que manda sobre el general */
@@ -176,14 +178,22 @@
     if (s) return "Selección del año";
     if (!w) return plural(n, "nominado", "nominados");
     if (!n) return w > 1 ? "Premio compartido" : "Solo se anuncia el ganador";
-    if (a && /^(lafca|afcc|sefca|pfcc)$/.test(a.id)) return n > 1 ? "Con sus finalistas" : "Con su finalista";
+    if (a && /^(lafca|afcc|sefca|pfcc|dfcc|wfcc)$/.test(a.id)) return n > 1 ? "Con sus finalistas" : "Con su finalista";
     return (w > 1 ? w + " ganadores y " : "Ganador y ") + plural(n, "nominado", "nominados");
   }
   function rowHTML(t, c, a, sub) { return '<article class="row"><div><h4>' + esc(t) + "</h4><p>" + esc(sub || note(c, a)) + '</p></div><div class="cards">' + c.e.map(function (e) { return card(c, e); }).join("") + "</div></article>"; }
   /* peso de cada premio de cara a los Oscars, de mayor a menor */
   var PESO = ("oscars globos bafta cca sag dga pga wga ace asc adg cdg muahs cas mpse ves csa scl gms sdsa bsc soc nyfcc lafca nbr gotham spirit efa satellite astra " +
     "cfca bsfc lfcc sfbafcc tfca wafca nyfco bifa sfcs sdfcs dfw afca slfca ffcc gafca goya cesar lumieres feroz forque gaudi " +
-    "nsfc sefca afcc kcfcc mmcg pcc pfcs ifja lvfcs bofca pfcc mnfca ufca hfcs ncfca cofca mcfca ofcc dfcs ntfca cic hawaii iowafca portland njfcc pittfca gwnyfca cacf prca ukfca").split(" ");
+    "nsfc sefca afcc kcfcc mmcg pcc pfcs ifja lvfcs bofca pfcc mnfca ufca hfcs ncfca cofca mcfca ofcc dfcs ntfca cic hawaii iowafca portland njfcc pittfca gwnyfca cacf prca ukfca dorian ofcs aafca awfj bfcc oaffc wfcc dfcc vfcc leja pifc dfca cec").split(" ");
+  /* selector por premio: anglosajones, críticos (por orden alfabético) y europeos */
+  var EUROPEOS = { efa: 1, goya: 1, cesar: 1, lumieres: 1 };
+  function grupos() {
+    var g = [["Anglosajones", []], ["Críticos anglosajones", []], ["Europeos", []]];
+    PORPESO.forEach(function (a) { g[a.t === "espana" || EUROPEOS[a.id] ? 2 : a.t === "critica" ? 1 : 0][1].push([a.id, a.s]); });
+    g[1][1].sort(function (x, y) { return x[1].localeCompare(y[1], "es"); });
+    return g;
+  }
   function peso(a) { var i = PESO.indexOf(a.id); return i < 0 ? 999 : i; }
   var PORPESO = A.slice().sort(function (x, y) { return peso(x) - peso(y); });
   /* categorías únicas que, al ver por categoría, se reparten: interpretación entre actor y actriz, guion entre original y adaptado */
@@ -202,20 +212,35 @@
     var pre = c.de ? (c.de.k === "guion" ? "Categoría única para original y adaptado. " : "Categoría única para actores y actrices. ") : c.n !== label ? c.n + ". " : "", otro = c.de && !gana(c).length && gana(c.de);
     return pre + (a.past ? "" : fecha(a.d) + ". ") + (c.de && c.de.e.length > 1 && c.e.length === 1 && gana(c).length ? "Con premio" : note(c, a)) + (otro && otro.length ? (otro.length > 1 ? ". Ganaron " : ". Ganó ") + otro.map(function (e) { return c.de.k === "guion" ? F[e[1]].t : e[2]; }).join(" y ") : "");
   }
+  /* cuántos premios lleva cada película (o cada persona, con su película) en esta categoría */
+  function recuento(done) {
+    var n = {}, L = [];
+    done.forEach(function (x) {
+      gana(x[1]).forEach(function (e) {
+        var per = x[1].p && e[2], id = (per ? e[3].slice().sort().join("+") || e[2] : "") + "|" + e[1];
+        if (!n[id]) { n[id] = { c: 0, t: per ? e[2] : name("f", e[1]), s: per && e[1] ? name("f", e[1]) : "", d: per && e[3][0] ? ["p", e[3][0]] : ["f", e[1]] }; L.push(n[id]); }
+        n[id].c++;
+      });
+    });
+    L.sort(function (a, b) { return b.c - a.c || a.t.localeCompare(b.t, "es"); });
+    return '<article class="row"><div><h4>Número de premios</h4><p>Solo en esta categoría</p></div><ul class="tally">' + L.map(function (r) {
+      return '<li><button type="button" data-t="' + r.d[0] + '" data-id="' + esc(r.d[1]) + '">' + esc(r.t) + (r.s ? " <small>(" + esc(r.s) + ")</small>" : "") + "</button> - <b>" + r.c + "</b></li>";
+    }).join("") + "</ul></article>";
+  }
   function catHTML(k) {
     var label = CATS.filter(function (c) { return c[0] === k; })[0][1], all = [], done = [], open = 0;
     PORPESO.forEach(function (a) { a.c.forEach(function (x) { var c = parte(x, k, a); if (!c) return; all.push([a, c]); if (gana(c).length) done.push([a, c]); else if (!gana(x).length) open++; }); });
     var h = '<div class="gala"><div><h3>' + esc(label) + "</h3><p>" + plural(done.length, "premio entregado", "premios entregados") + " y " + open + ' por decidir</p></div></div><div class="rows">';
     if (done.length) {
-      h += '<article class="row"><div><h4>Quién ha ganado</h4><p>Por importancia de cara a los Oscars</p></div><div class="cards">' + done.map(function (x) { return x[1].e.filter(function (e) { return e[0] === 1; }).map(function (e) { return card(x[1], e, x[0].s + (x[1].k === "drama" || x[1].k === "comedia" ? " (" + x[1].k + ")" : "")); }).join(""); }).join("") + "</div></article>";
+      h += '<article class="row"><div><h4>Quién ha ganado</h4><p>Por importancia de cara a los Oscars</p></div><div class="cards">' + done.map(function (x) { return x[1].e.filter(function (e) { return e[0] === 1; }).map(function (e) { return card(x[1], e, x[0].s + (x[1].k === "drama" || x[1].k === "comedia" ? " (" + x[1].k + ")" : "")); }).join(""); }).join("") + "</div></article>" + recuento(done);
     }
     return h + all.map(function (x) { return rowHTML(x[0].s, x[1], x[0], subCat(x[1], x[0], label)); }).join("") + "</div>";
   }
   function render(scroll) {
-    var g = state.mode === "gala", list = g ? PORPESO.map(function (a) { return [a.id, a.s]; }) : CATS.filter(function (c) { return A.some(function (a) { return a.c.some(function (x) { return x.k === c[0]; }); }); });
+    var g = state.mode === "gala", list = g ? grupos() : [["", CATS.filter(function (c) { return A.some(function (a) { return a.c.some(function (x) { return x.k === c[0]; }); }); })]];
     var cur = g ? state.gala : state.cat;
-    $("[data-chips]").innerHTML = list.map(function (x) { return '<button type="button" data-pick-id="' + x[0] + '" aria-pressed="' + (x[0] === cur) + '">' + esc(x[1]) + "</button>"; }).join("");
-    $("[data-pick]").innerHTML = list.map(function (x) { return '<option value="' + x[0] + '"' + (x[0] === cur ? " selected" : "") + ">" + esc(x[1]) + "</option>"; }).join("");
+    $("[data-chips]").innerHTML = list.map(function (l) { return (l[0] ? '<h4 class="grp">' + l[0] + "</h4>" : "") + l[1].map(function (x) { return '<button type="button" data-pick-id="' + x[0] + '" aria-pressed="' + (x[0] === cur) + '">' + esc(x[1]) + "</button>"; }).join(""); }).join("");
+    $("[data-pick]").innerHTML = list.map(function (l) { var o = l[1].map(function (x) { return '<option value="' + x[0] + '"' + (x[0] === cur ? " selected" : "") + ">" + esc(x[1]) + "</option>"; }).join(""); return l[0] ? '<optgroup label="' + l[0] + '">' + o + "</optgroup>" : o; }).join("");
     $("[data-pick-label]").textContent = g ? "Elige un premio" : "Elige una categoría";
     $$("[data-mode]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.mode === state.mode); });
     $("[data-panel]").innerHTML = g ? galaHTML(A.filter(function (a) { return a.id === cur; })[0]) : catHTML(cur);
