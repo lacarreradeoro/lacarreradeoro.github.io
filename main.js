@@ -191,7 +191,7 @@
   /* selector por premio: anglosajones, críticos (por orden alfabético) y europeos */
   var EUROPEOS = { efa: 1, goya: 1, cesar: 1, david: 1, lola: 1, lumieres: 1 };
   function grupos() {
-    var g = [["Anglosajones", []], ["Críticos anglosajones", []], ["Europeos", []]];
+    var g = [["De habla inglesa", []], ["Críticos de habla inglesa", []], ["Europeos", []]];
     PORPESO.forEach(function (a) { g[a.t === "espana" || EUROPEOS[a.id] ? 2 : a.t === "critica" ? 1 : 0][1].push([a.id, a.s]); });
     var FIJOS = { nbr: -5, nyfcc: -4, lafca: -3, cfca: -2, bsfc: -1, wfcc: 1, oaffc: 2, awfj: 3, pifc: 4, leja: 5, aafca: 6, bfcc: 7, dorian: 8 }; /* los primeros y los últimos; el resto, alfabético */
     g[1][1].sort(function (x, y) { return (FIJOS[x[0]] || 0) - (FIJOS[y[0]] || 0) || x[1].localeCompare(y[1], "es"); });
