@@ -26,6 +26,7 @@ La web es la raíz de este repositorio y se publica sola en https://lacarreradeo
 - En las categorías de guion (`guion`, `guionor`, `guionad`, `debutguion`) sale siempre quien firma el guion: `p` vale 0 y el nombre va en el texto. Si el premio no lo publica, mirarlo con `ver` en otra gala o buscarlo en la web. Sin nombre no se acepta.
 - Lo mismo en las técnicas (`fotografia`, `montaje`, `arte`, `musica`, `vestuario`, `maquillaje`, `sonido`, `efectos`): debajo sale la persona nominada, solo el nombre, sin cargo ni productora. Si el premio solo da la película, poner a quien figure en otra gala con `ver` o al responsable del departamento según los créditos.
 - En película internacional (`internacional`, `top5int`) sale debajo solo el país, en español, sin nombres. Es uno por película, el que la presenta a los Oscars (o el principal de la producción si no la presenta nadie), y va en su ficha: `"pais": "Japón"` si es nueva, o `"paises": { "id-pelicula": "Japón" }`, al lado de `films`, si ya existe. Sin país no se acepta.
+- En banda sonora, *Behemoth!* lleva siempre `The Behemoth! Collective`, nunca la lista de compositores.
 
 ## Formato de los cambios
 
