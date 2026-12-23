@@ -103,7 +103,7 @@
     if (person) {
       id = e[3].filter(function (x) { return P[x].i; })[0] || e[3][0]; t = "p"; title = e[2]; sub = e[1] ? F[e[1]].t : "";
       if (!id && e[1]) { t = "f"; id = e[1]; }
-    } else { t = "f"; id = e[1]; title = id ? F[id].t : e[2]; sub = id ? e[2] : ""; }
+    } else { t = "f"; id = e[1]; title = id ? F[id].t : e[2]; sub = id && !/^(pelicula|drama|comedia)$/.test(c.k) ? e[2] : ""; } /* en mejor película, solo el título */
     return '<button type="button" class="card' + (e[0] === 1 ? " win" : e[0] === 2 ? " pick" : "") + '"' + (id ? ' data-t="' + t + '" data-id="' + esc(id) + '"' : "") + '><span class="pic"><span>' + pic(t, id, title, e[1]) + "</span></span>" +
       (tag ? '<span class="tag">' + esc(tag) + "</span>" : "") + "<strong>" + esc(title) + "</strong>" + (sub ? "<small>" + esc(sub) + "</small>" : "") + "</button>";
   }
