@@ -34,7 +34,7 @@ export function buscar(D, texto) {
 // Modifica D y devuelve la lista de cambios; lanza un error si algo no cuadra.
 export function aplicar(D, X, mainJs, hoy) {
   const log = [], antes = victorias(D);
-  for (const k of Object.keys(X)) if (!["films", "people", "awards"].includes(k)) fail(`Clave desconocida: ${k}`);
+  for (const k of Object.keys(X)) if (!["films", "people", "awards", "paises"].includes(k)) fail(`Clave desconocida: ${k}`);
   const claves = new Set(D.awards.flatMap(a => a.c.map(c => c.k)));
   const i = mainJs.indexOf("var GENERAL");
   if (i < 0) fail("No encuentro la lista de categorias en main.js");
@@ -49,6 +49,12 @@ export function aplicar(D, X, mainJs, hoy) {
     if (own(D.people, k)) fail(`La persona '${k}' ya existe`);
     if (!/^[a-z0-9-]+$/.test(k) || !v.n) fail(`Persona '${k}': id en minusculas y con guiones, y campo n`);
     D.people[k] = v; log.push(`Persona nueva: ${v.n}`);
+  }
+  for (const [k, v] of Object.entries(X.paises || {})) {
+    if (!own(D.films, k)) fail(`La pelicula '${k}' no existe`);
+    if (D.films[k].pais) fail(`La pelicula '${k}' ya tiene pais`);
+    if (typeof v !== "string" || !v.trim()) fail(`Pais vacio en '${k}'`);
+    D.films[k].pais = v; log.push(`Pais de ${D.films[k].t}: ${v}`);
   }
   const entrada = (e, w) => {
     if (!Array.isArray(e) || e.length !== 4 || !Array.isArray(e[3])) fail(`${w}: cada candidatura es [estado, idPelicula, texto, [idsPersonas]]`);
@@ -73,6 +79,7 @@ export function aplicar(D, X, mainJs, hoy) {
         if (!c.n || ![0, 1].includes(c.p) || !Array.isArray(c.e) || !c.e.length) fail(`${w}: faltan n, p o e`);
         if (!claves.has(c.k)) fail(`${w}: clave de categoria desconocida '${c.k}'`);
         c.e.forEach(e => entrada(e, w));
+        if (/^(internacional|top5int)$/.test(c.k)) for (const e of c.e) if (!e[1] || !D.films[e[1]].pais) fail(`${w}: falta el pais de '${e[1] || e[2]}' (ponlo en paises, o en pais si la ficha es nueva)`);
         if (/^(guion|debutguion)/.test(c.k)) for (const e of c.e) if (!String(e[2] || "").trim()) fail(`${w}: falta quien firma el guion de '${e[1]}'`);
       }
       a.c = u.nominados; log.push(`${a.s}: ${a.c.length} categorias cargadas`);

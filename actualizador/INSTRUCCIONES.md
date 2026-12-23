@@ -24,6 +24,7 @@ La web es la raíz de este repositorio y se publica sola en https://lacarreradeo
 - Nombres de categorías en español, como en las demás galas; títulos de película con su título en España si se conoce.
 - En `primera` y `debut` sale siempre quien dirige: `p` vale 1, el nombre va en el texto y su id en la lista de personas.
 - En las categorías de guion (`guion`, `guionor`, `guionad`, `debutguion`) sale siempre quien firma el guion: `p` vale 0 y el nombre va en el texto. Si el premio no lo publica, mirarlo con `ver` en otra gala o buscarlo en la web. Sin nombre no se acepta.
+- En película internacional (`internacional`, `top5int`) sale debajo solo el país, en español, sin nombres. Es uno por película, el que la presenta a los Oscars (o el principal de la producción si no la presenta nadie), y va en su ficha: `"pais": "Japón"` si es nueva, o `"paises": { "id-pelicula": "Japón" }`, al lado de `films`, si ya existe. Sin país no se acepta.
 
 ## Formato de los cambios
 
