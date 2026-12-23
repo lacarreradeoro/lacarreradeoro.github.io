@@ -31,6 +31,8 @@
     gms: [["19 de enero", "Anuncio de los nominados"], ["21 de febrero", "Anuncio de los ganadores"]],
     sdsa: [["4 de enero", "Anuncio de los nominados"], ["21 de febrero", "Anuncio de los ganadores"]],
     soc: [["19 de enero", "Anuncio de los nominados"], ["6 de marzo", "Anuncio de los ganadores"]],
+    david: [["10 a 20 de febrero", "Votación de los nominados"], ["5 a 19 de marzo", "Votación final"], ["Primavera de 2027", "Gala, con fecha por confirmar"]],
+    lola: [["Marzo de 2027", "Anuncio de los nominados, por confirmar"], ["Abril de 2027", "Gala, con fecha por confirmar"]],
     dorian: [["7 de enero", "Anuncio de los nominados"], ["19 de enero", "Anuncio de los ganadores"]],
     ofcs: [["11 de enero", "Anuncio de los nominados"], ["25 de enero", "Anuncio de los ganadores"]]
   };
@@ -184,10 +186,10 @@
   function rowHTML(t, c, a, sub) { return '<article class="row"><div><h4>' + esc(t) + "</h4><p>" + esc(sub || note(c, a)) + '</p></div><div class="cards">' + c.e.map(function (e) { return card(c, e); }).join("") + "</div></article>"; }
   /* peso de cada premio de cara a los Oscars, de mayor a menor */
   var PESO = ("oscars globos bafta cca sag dga pga wga ace asc adg cdg muahs cas mpse ves csa scl gms sdsa bsc soc nyfcc lafca nbr gotham spirit efa satellite astra " +
-    "cfca bsfc lfcc sfbafcc tfca wafca nyfco bifa sfcs sdfcs dfw afca slfca ffcc gafca goya cesar lumieres feroz forque gaudi " +
+    "cfca bsfc lfcc sfbafcc tfca wafca nyfco bifa sfcs sdfcs dfw afca slfca ffcc gafca goya cesar david lola lumieres feroz forque gaudi " +
     "nsfc sefca afcc kcfcc mmcg pcc pfcs ifja lvfcs bofca pfcc mnfca ufca hfcs ncfca cofca mcfca ofcc dfcs ntfca cic hawaii iowafca portland njfcc pittfca gwnyfca cacf prca ukfca dorian ofcs aafca awfj bfcc oaffc wfcc dfcc vfcc leja pifc dfca cec").split(" ");
   /* selector por premio: anglosajones, críticos (por orden alfabético) y europeos */
-  var EUROPEOS = { efa: 1, goya: 1, cesar: 1, lumieres: 1 };
+  var EUROPEOS = { efa: 1, goya: 1, cesar: 1, david: 1, lola: 1, lumieres: 1 };
   function grupos() {
     var g = [["Anglosajones", []], ["Críticos anglosajones", []], ["Europeos", []]];
     PORPESO.forEach(function (a) { g[a.t === "espana" || EUROPEOS[a.id] ? 2 : a.t === "critica" ? 1 : 0][1].push([a.id, a.s]); });
