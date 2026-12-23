@@ -80,7 +80,7 @@ export function aplicar(D, X, mainJs, hoy) {
         if (!claves.has(c.k)) fail(`${w}: clave de categoria desconocida '${c.k}'`);
         c.e.forEach(e => entrada(e, w));
         if (/^(internacional|top5int)$/.test(c.k)) for (const e of c.e) if (!e[1] || !D.films[e[1]].pais) fail(`${w}: falta el pais de '${e[1] || e[2]}' (ponlo en paises, o en pais si la ficha es nueva)`);
-        if (/^(guion|debutguion)/.test(c.k)) for (const e of c.e) if (!String(e[2] || "").trim()) fail(`${w}: falta quien firma el guion de '${e[1]}'`);
+        if (/^(guion|debutguion|(fotografia|montaje|arte|musica|vestuario|maquillaje|sonido|efectos)$)/.test(c.k)) for (const e of c.e) if (!String(e[2] || "").trim()) fail(`${w}: falta el nombre de la persona nominada por '${e[1]}'`);
       }
       a.c = u.nominados; log.push(`${a.s}: ${a.c.length} categorias cargadas`);
     }
