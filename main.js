@@ -158,7 +158,7 @@
   }
 
   /* ---- explorador ---- */
-  var state = { mode: "gala", gala: "forque", cat: "pelicula" };
+  var state = { mode: "gala", gala: "oscars", cat: "pelicula" };
   function galaHTML(a) {
     var st = a.past ? "Ganadores anunciados" : a.c.length ? "Nominados, a la espera de ganador" : "Nominados por anunciar";
     var h = '<div class="gala"><div><h3>' + esc(a.n) + "</h3><p>" + fecha(a.d, 1) + ", " + esc(a.p) + '</p></div><p class="state">' + st + "</p></div>";
