@@ -151,7 +151,7 @@
   function bestOf(a) { var c = a.c.filter(function (c) { return c.k === "pelicula"; })[0]; return c && c.e[0] && c.e[0][0] === 1 ? c.e[0] : null; }
   function initCal() {
     var L = A.filter(function (a) { return a.d; }), past = L.filter(function (a) { return a.past; }).length;
-    $("[data-cal-sum]").textContent = plural(past, "gala celebrada", "galas celebradas") + " y " + (L.length - past) + " por delante. Toca una para ver sus premios.";
+    $("[data-cal-sum]").textContent = plural(past, "gala celebrada", "galas celebradas") + " y " + (A.length - past) + " por delante" + (A.length > L.length ? ", " + (A.length - L.length) + " con fecha por confirmar" : "") + ". Toca una para ver sus premios.";
     $("[data-track]").innerHTML = L.map(function (a) {
       var b = a.past && bestOf(a), s = b ? "Ganó " + F[b[1]].t : a.past ? "Ganadores anunciados" : a.c.length ? "Nominados anunciados" : "Sin nominados todavía";
       return '<li class="stop' + (a.past ? " is-past" : "") + (main[a.id] ? " is-big" : "") + '"><button type="button" data-go="' + a.id + '"><time datetime="' + a.d + '">' + fecha(a.d) + "</time><strong>" + esc(a.s) + "</strong><span>" + esc(s) + "</span></button></li>";
