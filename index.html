@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Carrera de Oro · Premios de cine 2026-2027</title>
+<meta name="description" content="Ganadores y nominados de toda la temporada de premios de cine 2026-2027, desde los Gotham hasta los Oscars.">
+<meta name="theme-color" content="#0b0906">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0906'/%3E%3Cpath d='M16 4l3.2 8.2 8.8.5-6.8 5.6 2.2 8.5-7.4-4.8-7.4 4.8 2.2-8.5L4 12.7l8.8-.5z' fill='%23d9b25f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Jost:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="styles.css?v=20261223y">
+</head>
+<body>
+<a class="skip" href="#premios">Ir a los premios</a>
+
+<header class="nav" data-nav>
+  <a class="brand" href="#inicio">La Carrera de Oro</a>
+  <nav aria-label="Secciones">
+    <a href="#calendario">Calendario</a>
+    <a href="#premios">Premios</a>
+    <a href="#marcador">Marcador</a>
+  </nav>
+  <button class="search-btn" type="button" data-open-search aria-label="Buscar película o persona">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span>Buscar</span>
+  </button>
+</header>
+
+<main>
+  <section class="hero" id="inicio">
+    <div class="hero-text">
+      <h1>La Carrera <em>de Oro</em></h1>
+      <p class="hero-sub">Quién va ganando la temporada de premios 2026-2027, gala a gala, hasta la noche de los Oscars.</p>
+      <p class="count"><strong data-days>81</strong> <span data-days-label>días para los Oscars, el 14 de marzo de 2027</span></p>
+    </div>
+    <div class="reel" data-reel aria-label="Las películas más premiadas hasta hoy">
+      <div class="reel-ring" data-ring></div>
+      <div class="reel-floor" aria-hidden="true"></div>
+    </div>
+    <p class="reel-cap" data-reel-cap aria-live="polite"></p>
+  </section>
+
+  <section class="cal" id="calendario">
+    <div class="head">
+      <h2>El camino hasta Hollywood</h2>
+      <p data-cal-sum></p>
+    </div>
+    <div class="track-wrap">
+      <button class="arrow prev" type="button" data-cal-prev aria-label="Galas anteriores">‹</button>
+      <ol class="track" data-track></ol>
+      <button class="arrow next" type="button" data-cal-next aria-label="Galas siguientes">›</button>
+    </div>
+  </section>
+
+  <section class="exp" id="premios">
+    <div class="head">
+      <h2>Ganadores y nominados</h2>
+      <div class="modes" role="group" aria-label="Forma de ver los premios">
+        <button type="button" data-mode="gala" aria-pressed="true">Por premio</button>
+        <button type="button" data-mode="cat" aria-pressed="false">Por categoría</button>
+      </div>
+    </div>
+    <div class="picker">
+      <label class="pick-label" for="pick" data-pick-label>Elige un premio</label>
+      <select id="pick" data-pick></select>
+      <div class="chips" data-chips></div>
+    </div>
+    <div class="panel" data-panel aria-live="polite">
+      <noscript>Activa JavaScript para ver los ganadores y nominados.</noscript>
+    </div>
+  </section>
+
+  <section class="score" id="marcador">
+    <div class="head">
+      <h2>El marcador</h2>
+      <p>Premios ganados hasta hoy en todas las galas ya celebradas.</p>
+    </div>
+    <div class="boards">
+      <div class="board"><h3>Películas</h3><ol data-board="films"></ol></div>
+      <div class="board"><h3>Intérpretes</h3><ol data-board="people"></ol></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>Datos actualizados el 23 de diciembre de 2026. Listas de ganadores y nominados: Wikipedia, No Bad Movie, Next Best Picture y las webs de las asociaciones, contrastadas en parte con los organizadores.</p>
+  <p>Fotografías de Wikimedia Commons bajo licencia libre. Los carteles pertenecen a sus distribuidoras y se muestran con fin informativo. <a href="creditos.html">Créditos de las imágenes</a></p>
+  <p>Web independiente, sin relación con la Academia de Hollywood ni con los demás organizadores.</p>
+</footer>
+
+<dialog class="sheet" data-sheet aria-label="Ficha"><button class="close" type="button" data-close aria-label="Cerrar">×</button><div data-sheet-body></div></dialog>
+<dialog class="sheet search" data-search aria-label="Buscador"><button class="close" type="button" data-close aria-label="Cerrar">×</button>
+  <label for="q">Busca una película o a una persona</label>
+  <input id="q" type="search" autocomplete="off" placeholder="La bola negra, Penélope Cruz…">
+  <ul data-results></ul>
+</dialog>
+
+<script defer src="lib/datos.js?v=20261223-pub"></script>
+<script defer src="main.js?v=20261223z"></script>
+</body>
+</html>

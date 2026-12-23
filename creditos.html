@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Créditos de las imágenes · La Carrera de Oro</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500&family=Jost:wght@400;500&display=swap">
+<link rel="stylesheet" href="styles.css?v=20261223y">
+</head>
+<body>
+<main class="credits">
+  <a href="index.html">Volver a La Carrera de Oro</a>
+  <h1>Créditos de las imágenes</h1>
+  <p>Retratos de Wikimedia Commons, con su autor y su licencia. Se muestran recortados. Los carteles de las películas pertenecen a sus productoras y distribuidoras. Otras imágenes de películas proceden de las webs del British Council, SIFF, Festival de San Sebastián, Festival de Málaga, Festival de Huesca, The Film Catalogue, La Higuera, Haut et Court, Autlook, Strand Releasing, Festival de Cannes, Semana de la Crítica de Cannes, NZIFF e Indie Sales.</p>
+  <ul id="lista"></ul>
+</main>
+<script defer src="lib/datos.js?v=20261223-pub"></script>
+<script>
+addEventListener("DOMContentLoaded", function () {
+  var P = window.__CARRERA__.people, ul = document.getElementById("lista");
+  Object.keys(P).filter(function (k) { return P[k].c; }).sort(function (a, b) { return P[a].n.localeCompare(P[b].n, "es"); }).forEach(function (k) {
+    var c = P[k].c, li = document.createElement("li"), a = document.createElement("a"), s = document.createElement("span");
+    a.textContent = P[k].n; if (/^https:\/\//.test(c[2])) a.href = c[2];
+    s.textContent = " · " + (c[0] || "Autor en la ficha") + " · " + (c[1] || "Licencia en la ficha");
+    li.append(a, s); ul.append(li);
+  });
+});
+</script>
+</body>
+</html>
