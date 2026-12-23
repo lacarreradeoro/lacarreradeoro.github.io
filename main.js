@@ -158,7 +158,7 @@
   }
 
   /* ---- explorador ---- */
-  var state = { mode: "gala", gala: "oscars", cat: "pelicula" };
+  var state = { mode: "gala", gala: "globos", cat: "pelicula" };
   function galaHTML(a) {
     var st = a.past ? "Ganadores anunciados" : a.c.length ? "Nominados, a la espera de ganador" : "Nominados por anunciar";
     var h = '<div class="gala"><div><h3>' + esc(a.n) + "</h3><p>" + fecha(a.d, 1) + ", " + esc(a.p) + '</p></div><p class="state">' + st + "</p></div>";
@@ -187,7 +187,10 @@
   var PORPESO = A.slice().sort(function (x, y) { return peso(x) - peso(y); });
   /* categorías únicas que, al ver por categoría, se reparten: interpretación entre actor y actriz, guion entre original y adaptado */
   var REPARTE = { protagonista: { actor: "H", actriz: "M" }, secundario: { actorsec: "H", actrizsec: "M" }, guion: { guionor: "O", guionad: "A" } };
-  function parte(c, k) {
+  /* galas cuya comedia no cuenta como mejor película al ver por categoría */
+  var COMEDIA_APARTE = { slfca: 1 };
+  function parte(c, k, a) {
+    if (k === "pelicula" && c.k === "comedia" && COMEDIA_APARTE[a.id]) return null;
     if (c.k === k || k === "pelicula" && (c.k === "drama" || c.k === "comedia") || k === "primera" && c.k === "debut") return c;
     var g = REPARTE[c.k] && REPARTE[c.k][k]; if (!g) return null;
     var e = c.e.filter(function (e) { return c.k === "guion" ? F[e[1]].gu === g : e[3].some(function (p) { return P[p].g === g; }); });
@@ -200,7 +203,7 @@
   }
   function catHTML(k) {
     var label = CATS.filter(function (c) { return c[0] === k; })[0][1], all = [], done = [], open = 0;
-    PORPESO.forEach(function (a) { a.c.forEach(function (x) { var c = parte(x, k); if (!c) return; all.push([a, c]); if (gana(c).length) done.push([a, c]); else if (!gana(x).length) open++; }); });
+    PORPESO.forEach(function (a) { a.c.forEach(function (x) { var c = parte(x, k, a); if (!c) return; all.push([a, c]); if (gana(c).length) done.push([a, c]); else if (!gana(x).length) open++; }); });
     var h = '<div class="gala"><div><h3>' + esc(label) + "</h3><p>" + plural(done.length, "premio entregado", "premios entregados") + " y " + open + ' por decidir</p></div></div><div class="rows">';
     if (done.length) {
       h += '<article class="row"><div><h4>Quién ha ganado</h4><p>Por importancia de cara a los Oscars</p></div><div class="cards">' + done.map(function (x) { return x[1].e.filter(function (e) { return e[0] === 1; }).map(function (e) { return card(x[1], e, x[0].s + (x[1].k === "drama" || x[1].k === "comedia" ? " (" + x[1].k + ")" : "")); }).join(""); }).join("") + "</div></article>";

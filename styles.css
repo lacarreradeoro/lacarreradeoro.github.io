@@ -186,6 +186,7 @@ h2{font:500 clamp(2rem,4.6vw,3.7rem)/1.03 var(--display);letter-spacing:-.018em;
   .cards.wall{display:grid;grid-template-columns:1fr 1fr;margin:0;padding:1.6rem 0;gap:1.8rem 1rem}.cards.wall .card{width:100%}
   .card strong{font-size:.98rem;margin-top:.45rem}.card small,.card .tag{font-size:.88rem}
   .cards:not(.wall) .card.win strong{font-size:1.08rem}.cards:not(.wall) .ph{font-size:.95rem;padding:.4rem}
+  .wait dl{grid-template-columns:1fr;gap:.1rem}.wait dt{white-space:normal}.wait dd{margin-bottom:.9rem}
   .boards{grid-template-columns:1fr}
   .prof{grid-template-columns:96px 1fr;gap:1.1rem}.prof h3{font-size:1.6rem}
   .prof .more{grid-column:1/-1}
