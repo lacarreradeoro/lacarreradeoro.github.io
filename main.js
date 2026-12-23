@@ -190,9 +190,10 @@
     "nsfc sefca afcc kcfcc mmcg pcc pfcs ifja lvfcs bofca pfcc mnfca ufca hfcs ncfca cofca mcfca ofcc dfcs ntfca cic hawaii iowafca portland njfcc pittfca gwnyfca cacf prca ukfca dorian ofcs aafca awfj bfcc oaffc wfcc dfcc vfcc leja pifc dfca cec").split(" ");
   /* selector por premio: anglosajones, críticos (por orden alfabético) y europeos */
   var EUROPEOS = { efa: 1, goya: 1, cesar: 1, david: 1, lola: 1, lumieres: 1 };
+  var ENSELECTOR = { pcc: "Críticos de Phoenix", pfcs: "Sociedad de Críticos de Phoenix" }; /* nombres solo para el selector por premio */
   function grupos() {
     var g = [["De habla inglesa", []], ["Críticos de habla inglesa", []], ["Europeos", []]];
-    PORPESO.forEach(function (a) { g[a.t === "espana" || EUROPEOS[a.id] ? 2 : a.t === "critica" ? 1 : 0][1].push([a.id, a.s]); });
+    PORPESO.forEach(function (a) { g[a.t === "espana" || EUROPEOS[a.id] ? 2 : a.t === "critica" ? 1 : 0][1].push([a.id, ENSELECTOR[a.id] || a.s]); });
     var FIJOS = { nbr: -5, nyfcc: -4, lafca: -3, cfca: -2, bsfc: -1, wfcc: 1, oaffc: 2, awfj: 3, pifc: 4, leja: 5, aafca: 6, bfcc: 7, dorian: 8 }; /* los primeros y los últimos; el resto, alfabético */
     g[1][1].sort(function (x, y) { return (FIJOS[x[0]] || 0) - (FIJOS[y[0]] || 0) || x[1].localeCompare(y[1], "es"); });
     return g;
