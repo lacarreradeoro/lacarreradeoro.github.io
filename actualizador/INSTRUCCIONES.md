@@ -23,6 +23,7 @@ La web es la raíz de este repositorio y se publica sola en https://lacarreradeo
 - No tocar `main.js`, `styles.css` ni los datos ya publicados. Si hay un error en un ganador ya puesto, avisar, no cambiarlo.
 - Nombres de categorías en español, como en las demás galas; títulos de película con su título en España si se conoce.
 - En `primera` y `debut` sale siempre quien dirige: `p` vale 1, el nombre va en el texto y su id en la lista de personas.
+- En las categorías de guion (`guion`, `guionor`, `guionad`, `debutguion`) sale siempre quien firma el guion: `p` vale 0 y el nombre va en el texto. Si el premio no lo publica, mirarlo con `ver` en otra gala o buscarlo en la web. Sin nombre no se acepta.
 
 ## Formato de los cambios
 

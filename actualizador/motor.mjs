@@ -73,6 +73,7 @@ export function aplicar(D, X, mainJs, hoy) {
         if (!c.n || ![0, 1].includes(c.p) || !Array.isArray(c.e) || !c.e.length) fail(`${w}: faltan n, p o e`);
         if (!claves.has(c.k)) fail(`${w}: clave de categoria desconocida '${c.k}'`);
         c.e.forEach(e => entrada(e, w));
+        if (/^(guion|debutguion)/.test(c.k)) for (const e of c.e) if (!String(e[2] || "").trim()) fail(`${w}: falta quien firma el guion de '${e[1]}'`);
       }
       a.c = u.nominados; log.push(`${a.s}: ${a.c.length} categorias cargadas`);
     }
