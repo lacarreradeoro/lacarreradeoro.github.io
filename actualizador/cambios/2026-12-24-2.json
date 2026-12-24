@@ -1,0 +1,1110 @@
+{
+ "awards": [
+  {
+   "id": "njfcc",
+   "nominados": [
+    {
+     "k": "pelicula",
+     "n": "Mejor película",
+     "p": 0,
+     "e": [
+      [
+       0,
+       "la-bola-negra",
+       "",
+       []
+      ],
+      [
+       0,
+       "club-kid-film",
+       "",
+       []
+      ],
+      [
+       0,
+       "the-debut-2026-film",
+       "",
+       []
+      ],
+      [
+       0,
+       "the-invite",
+       "",
+       []
+      ],
+      [
+       0,
+       "obsession-2025-film",
+       "",
+       []
+      ],
+      [
+       0,
+       "the-odyssey-2026-film",
+       "",
+       []
+      ],
+      [
+       0,
+       "project-hail-mary-film",
+       "",
+       []
+      ],
+      [
+       0,
+       "teenage-sex-and-death-at-camp-miasma",
+       "",
+       []
+      ],
+      [
+       0,
+       "wild-horse-nine",
+       "",
+       []
+      ],
+      [
+       0,
+       "you-can-see-everything",
+       "",
+       []
+      ]
+     ]
+    },
+    {
+     "k": "direccion",
+     "n": "Mejor dirección",
+     "p": 1,
+     "e": [
+      [
+       0,
+       "la-bola-negra",
+       "Javier Ambrossi y Javier Calvo",
+       [
+        "javier-ambrossi",
+        "javier-calvo-actor"
+       ]
+      ],
+      [
+       0,
+       "dune-part-three",
+       "Denis Villeneuve",
+       [
+        "denis-villeneuve"
+       ]
+      ],
+      [
+       0,
+       "the-invite",
+       "Olivia Wilde",
+       [
+        "olivia-wilde"
+       ]
+      ],
+      [
+       0,
+       "the-odyssey-2026-film",
+       "Christopher Nolan",
+       [
+        "christopher-nolan"
+       ]
+      ],
+      [
+       0,
+       "you-can-see-everything",
+       "Nathan Fielder y Lance Oppenheim",
+       [
+        "nathan-fielder",
+        "lance-oppenheim"
+       ]
+      ]
+     ]
+    },
+    {
+     "k": "actor",
+     "n": "Mejor actor",
+     "p": 1,
+     "e": [
+      [
+       0,
+       "the-odyssey-2026-film",
+       "Matt Damon",
+       [
+        "matt-damon"
+       ]
+      ],
+      [
+       0,
+       "i-play-rocky",
+       "Anthony Ippolito",
+       [
+        "anthony-ippolito"
+       ]
+      ],
+      [
+       0,
+       "project-hail-mary-film",
+       "Ryan Gosling",
+       [
+        "ryan-gosling"
+       ]
+      ],
+      [
+       0,
+       "wild-horse-nine",
+       "John Malkovich",
+       [
+        "john-malkovich"
+       ]
+      ],
+      [
+       0,
+       "elsinore-film",
+       "Andrew Scott",
+       [
+        "andrew-scott-actor"
+       ]
+      ]
+     ]
+    },
+    {
+     "k": "actriz",
+     "n": "Mejor actriz",
+     "p": 1,
+     "e": [
+      [
+       0,
+       "disclosure-day",
+       "Emily Blunt",
+       [
+        "emily-blunt"
+       ]
+      ],
+      [
+       0,
+       "possible-love",
+       "Jeon Do-yeon",
+       [
+        "jeon-do-yeon"
+       ]
+      ],
+      [
+       0,
+       "the-debut-2026-film",
+       "Julianne Moore",
+       [
+        "julianne-moore"
+       ]
+      ],
+      [
+       0,
+       "obsession-2025-film",
+       "Inde Navarrette",
+       [
+        "inde-navarrette"
+       ]
+      ],
+      [
+       0,
+       "the-invite",
+       "Olivia Wilde",
+       [
+        "olivia-wilde"
+       ]
+      ]
+     ]
+    },
+    {
+     "k": "actorsec",
+     "n": "Mejor actor de reparto",
+     "p": 1,
+     "e": [
+      [
+       0,
+       "the-debut-2026-film",
+       "Paul Giamatti",
+       [
+        "paul-giamatti"
+       ]
+      ],
+      [
+       0,
+       "primetime-film",
+       "Skyler Gisondo",
+       [
+        "skyler-gisondo"
+       ]
+      ],
+      [
+       0,
+       "the-odyssey-2026-film",
+       "John Leguizamo",
+       [
+        "john-leguizamo"
+       ]
+      ],
+      [
+       0,
+       "the-invite",
+       "Edward Norton",
+       [
+        "edward-norton"
+       ]
+      ],
+      [
+       0,
+       "wild-horse-nine",
+       "Sam Rockwell",
+       [
+        "sam-rockwell"
+       ]
+      ]
+     ]
+    },
+    {
+     "k": "actrizsec",
+     "n": "Mejor actriz de reparto",
+     "p": 1,
+     "e": [
+      [
+       0,
+       "the-invite",
+       "Penélope Cruz",
+       [
+        "penelope-cruz"
+       ]
+      ],
+      [
+       0,
+       "the-odyssey-2026-film",
+       "Anne Hathaway",
+       [
+        "anne-hathaway"
+       ]
+      ],
+      [
+       0,
+       "the-odyssey-2026-film",
+       "Samantha Morton",
+       [
+        "samantha-morton"
+       ]
+      ],
+      [
+       0,
+       "mouse-2026-film",
+       "Sophie Okonedo",
+       [
+        "sophie-okonedo"
+       ]
+      ],
+      [
+       0,
+       "you-can-see-everything",
+       "Amanda Seyfried",
+       [
+        "amanda-seyfried"
+       ]
+      ]
+     ]
+    },
+    {
+     "k": "guionor",
+     "n": "Mejor guion original",
+     "p": 0,
+     "e": [
+      [
+       0,
+       "club-kid-film",
+       "Jordan Firstman",
+       []
+      ],
+      [
+       0,
+       "the-debut-2026-film",
+       "Jesse Eisenberg",
+       []
+      ],
+      [
+       0,
+       "obsession-2025-film",
+       "Curry Barker",
+       []
+      ],
+      [
+       0,
+       "possible-love",
+       "Lee Chang-dong y Oh Jung-mi",
+       []
+      ],
+      [
+       0,
+       "wild-horse-nine",
+       "Martin McDonagh",
+       []
+      ]
+     ]
+    },
+    {
+     "k": "guionad",
+     "n": "Mejor guion adaptado",
+     "p": 0,
+     "e": [
+      [
+       0,
+       "all-of-a-sudden-2026-film",
+       "Ryusuke Hamaguchi y Léa Le Dimna",
+       []
+      ],
+      [
+       0,
+       "la-bola-negra",
+       "Javier Calvo, Javier Ambrossi y Alberto Conejero",
+       []
+      ],
+      [
+       0,
+       "the-invite",
+       "Will McCormack y Rashida Jones",
+       []
+      ],
+      [
+       0,
+       "the-odyssey-2026-film",
+       "Christopher Nolan",
+       []
+      ],
+      [
+       0,
+       "project-hail-mary-film",
+       "Drew Goddard",
+       []
+      ]
+     ]
+    },
+    {
+     "k": "reparto",
+     "n": "Mejor reparto",
+     "p": 0,
+     "e": [
+      [
+       0,
+       "la-bola-negra",
+       "",
+       []
+      ],
+      [
+       0,
+       "the-debut-2026-film",
+       "",
+       []
+      ],
+      [
+       0,
+       "dune-part-three",
+       "",
+       []
+      ],
+      [
+       0,
+       "the-invite",
+       "",
+       []
+      ],
+      [
+       0,
+       "the-odyssey-2026-film",
+       "",
+       []
+      ]
+     ]
+    },
+    {
+     "k": "internacional",
+     "n": "Mejor película internacional",
+     "p": 0,
+     "e": [
+      [
+       0,
+       "all-of-a-sudden-2026-film",
+       "",
+       []
+      ],
+      [
+       0,
+       "la-bola-negra",
+       "",
+       []
+      ],
+      [
+       0,
+       "fatherland-2026-film",
+       "",
+       []
+      ],
+      [
+       0,
+       "fjord-film",
+       "",
+       []
+      ],
+      [
+       0,
+       "possible-love",
+       "",
+       []
+      ]
+     ]
+    },
+    {
+     "k": "fotografia",
+     "n": "Mejor fotografía",
+     "p": 0,
+     "e": [
+      [
+       0,
+       "la-bola-negra",
+       "Gris Jordana",
+       []
+      ],
+      [
+       0,
+       "dune-part-three",
+       "Linus Sandgren",
+       []
+      ],
+      [
+       0,
+       "the-odyssey-2026-film",
+       "Hoyte van Hoytema",
+       []
+      ],
+      [
+       0,
+       "project-hail-mary-film",
+       "Greig Fraser",
+       []
+      ],
+      [
+       0,
+       "you-can-see-everything",
+       "David Bolen",
+       []
+      ]
+     ]
+    },
+    {
+     "k": "montaje",
+     "n": "Mejor montaje",
+     "p": 0,
+     "e": [
+      [
+       0,
+       "la-bola-negra",
+       "Alberto Gutiérrez",
+       []
+      ],
+      [
+       0,
+       "the-invite",
+       "Anthony Boys y Yorgos Mavropsaridis",
+       []
+      ],
+      [
+       0,
+       "the-odyssey-2026-film",
+       "Jennifer Lame",
+       []
+      ],
+      [
+       0,
+       "project-hail-mary-film",
+       "Joel Negron",
+       []
+      ],
+      [
+       0,
+       "you-can-see-everything",
+       "Adam Locke-Norton",
+       []
+      ]
+     ]
+    },
+    {
+     "k": "arte",
+     "n": "Mejor diseño de producción",
+     "p": 0,
+     "e": [
+      [
+       0,
+       "backrooms-film",
+       "Danny Vermette y Trevor Johnston",
+       []
+      ],
+      [
+       0,
+       "digger-2026-film",
+       "Dennis Gassner, Richard L. Johnson y Anna Pinnock",
+       []
+      ],
+      [
+       0,
+       "dune-part-three",
+       "Patrice Vermette y Shane Vieau",
+       []
+      ],
+      [
+       0,
+       "the-odyssey-2026-film",
+       "Ruth De Jong y Larry Dias",
+       []
+      ],
+      [
+       0,
+       "project-hail-mary-film",
+       "Charles Wood y John Bush",
+       []
+      ]
+     ]
+    },
+    {
+     "k": "musica",
+     "n": "Mejor banda sonora",
+     "p": 0,
+     "e": [
+      [
+       0,
+       "behemoth",
+       "The Behemoth! Collective",
+       []
+      ],
+      [
+       0,
+       "dune-part-three",
+       "Hans Zimmer",
+       []
+      ],
+      [
+       0,
+       "the-odyssey-2026-film",
+       "Ludwig Göransson",
+       []
+      ],
+      [
+       0,
+       "project-hail-mary-film",
+       "Daniel Pemberton",
+       []
+      ],
+      [
+       0,
+       "you-can-see-everything",
+       "Ari Balouzian",
+       []
+      ]
+     ]
+    },
+    {
+     "k": "cancion",
+     "n": "Mejor canción",
+     "p": 0,
+     "e": [
+      [
+       0,
+       "la-bola-negra",
+       "\"La Nieve\" (Guitarricadelafuente y Raül Refree)",
+       []
+      ],
+      [
+       0,
+       "the-debut-2026-film",
+       "\"This City May Have Chewed Me Up (But It Hasn't Spit Me Out)\" (Jesse Eisenberg)",
+       []
+      ],
+      [
+       0,
+       "the-odyssey-2026-film",
+       "\"When I'm Home\" (Christopher Nolan, James Blake, Ludwig Göransson y Travis Scott)",
+       []
+      ],
+      [
+       0,
+       "toy-story-5",
+       "\"I Knew It, I Knew You\" (Taylor Swift y Jack Antonoff)",
+       []
+      ],
+      [
+       0,
+       "wildwood-film",
+       "\"The Better Part of Bravery\" (Colin Meloy)",
+       []
+      ]
+     ]
+    },
+    {
+     "k": "vestuario",
+     "n": "Mejor vestuario",
+     "p": 0,
+     "e": [
+      [
+       0,
+       "la-bola-negra",
+       "Ana López Cobos",
+       []
+      ],
+      [
+       0,
+       "dune-part-three",
+       "Jacqueline West",
+       []
+      ],
+      [
+       0,
+       "i-love-boosters",
+       "Shirley Kurata",
+       []
+      ],
+      [
+       0,
+       "the-odyssey-2026-film",
+       "Ellen Mirojnick",
+       []
+      ],
+      [
+       0,
+       "wuthering-heights-2026-film",
+       "Jacqueline Durran",
+       []
+      ]
+     ]
+    },
+    {
+     "k": "maquillaje",
+     "n": "Mejor maquillaje y peluquería",
+     "p": 0,
+     "e": [
+      [
+       0,
+       "digger-2026-film",
+       "Kazu Hiro y Alessandro Bertolazzi",
+       []
+      ],
+      [
+       0,
+       "dune-part-three",
+       "Heike Merker, Love Larson y Eva von Bahr",
+       []
+      ],
+      [
+       0,
+       "i-love-boosters",
+       "Jeremy Dell y Jessi Dean",
+       []
+      ],
+      [
+       0,
+       "the-odyssey-2026-film",
+       "Luisa Abel, Gloria Casny, Conor O'Sullivan y Rox Hodenfield",
+       []
+      ],
+      [
+       0,
+       "wicker-film",
+       "Joe Dunckley y Sarah Rubano",
+       []
+      ]
+     ]
+    },
+    {
+     "k": "sonido",
+     "n": "Mejor sonido",
+     "p": 0,
+     "e": [
+      [
+       0,
+       "behemoth",
+       "David Acord, Margit Pfeiffer, Chris Scarabosio, Steven A. Morrow, John Finklea y Dennis Sands",
+       []
+      ],
+      [
+       0,
+       "dune-part-three",
+       "Gareth John, Richard King, Ron Bartlett, Doug Hemphill y Clint Bennett",
+       []
+      ],
+      [
+       0,
+       "the-odyssey-2026-film",
+       "Willie Burton, Craig Henighan, Gary A. Rizzo y Kevin O'Connell",
+       []
+      ],
+      [
+       0,
+       "project-hail-mary-film",
+       "Erik Aadahl, Ethan Van der Ryn, Michael Semanick, Juan Peralta y Stuart Wilson",
+       []
+      ],
+      [
+       0,
+       "tuner-film",
+       "Johnnie Burn",
+       []
+      ]
+     ]
+    },
+    {
+     "k": "efectos",
+     "n": "Mejores efectos visuales",
+     "p": 0,
+     "e": [
+      [
+       0,
+       "dune-part-three",
+       "Paul Lambert, Mag Sarnowska, Eric Barba y Gerd Nefzer",
+       []
+      ],
+      [
+       0,
+       "godzilla-minus-zero",
+       "Takayuki Ueki, Eisin Okubo, Takashi Yamazaki y Tatsuji Nojima",
+       []
+      ],
+      [
+       0,
+       "the-odyssey-2026-film",
+       "Andrew Jackson, Andrew Lockley, Giacomo Mineo y Scott R. Fisher",
+       []
+      ],
+      [
+       0,
+       "project-hail-mary-film",
+       "Paul Lambert, Mag Sarnowska, Neal Scanlan y Chris Corbould",
+       []
+      ],
+      [
+       0,
+       "wildwood-film",
+       "Steve Emerson, Guy Williams, Oliver Jones y Benoit Dubuc",
+       []
+      ]
+     ]
+    },
+    {
+     "k": "animacion",
+     "n": "Mejor película de animación",
+     "p": 0,
+     "e": [
+      [
+       0,
+       "coyote-vs-acme",
+       "",
+       []
+      ],
+      [
+       0,
+       "hoppers-film",
+       "",
+       []
+      ],
+      [
+       0,
+       "ray-gunn",
+       "",
+       []
+      ],
+      [
+       0,
+       "tangles",
+       "",
+       []
+      ],
+      [
+       0,
+       "wildwood-film",
+       "",
+       []
+      ]
+     ]
+    },
+    {
+     "k": "documental",
+     "n": "Mejor documental",
+     "p": 0,
+     "e": [
+      [
+       0,
+       "american-doctor",
+       "",
+       []
+      ],
+      [
+       0,
+       "the-history-of-concrete",
+       "",
+       []
+      ],
+      [
+       0,
+       "naza-film",
+       "",
+       []
+      ],
+      [
+       0,
+       "once-upon-a-time-in-harlem",
+       "",
+       []
+      ],
+      [
+       0,
+       "you-can-see-everything",
+       "",
+       []
+      ]
+     ]
+    },
+    {
+     "k": "stunts",
+     "n": "Mejores especialistas y acción",
+     "p": 0,
+     "e": [
+      [
+       0,
+       "dune-part-three",
+       "",
+       []
+      ],
+      [
+       0,
+       "the-furious",
+       "",
+       []
+      ],
+      [
+       0,
+       "godzilla-minus-zero",
+       "",
+       []
+      ],
+      [
+       0,
+       "the-odyssey-2026-film",
+       "",
+       []
+      ],
+      [
+       0,
+       "spider-man-brand-new-day",
+       "",
+       []
+      ]
+     ]
+    },
+    {
+     "k": "revelacion",
+     "n": "Mejor interpretación revelación",
+     "p": 1,
+     "e": [
+      [
+       0,
+       "club-kid-film",
+       "Reggie Absolom",
+       [
+        "reggie-absolom"
+       ]
+      ],
+      [
+       0,
+       "la-bola-negra",
+       "Guitarricadelafuente",
+       [
+        "guitarricadelafuente"
+       ]
+      ],
+      [
+       0,
+       "i-play-rocky",
+       "Anthony Ippolito",
+       [
+        "anthony-ippolito"
+       ]
+      ],
+      [
+       0,
+       "obsession-2025-film",
+       "Inde Navarrette",
+       [
+        "inde-navarrette"
+       ]
+      ],
+      [
+       0,
+       "josephine-2026-film",
+       "Mason Reeves",
+       [
+        "mason-reeves"
+       ]
+      ]
+     ]
+    },
+    {
+     "k": "debut",
+     "n": "Mejor dirección novel",
+     "p": 1,
+     "e": [
+      [
+       0,
+       "backrooms-film",
+       "Kane Parsons",
+       [
+        "kane-parsons"
+       ]
+      ],
+      [
+       0,
+       "blue-heron-film",
+       "Sophy Romvari",
+       [
+        "sophy-romvari"
+       ]
+      ],
+      [
+       0,
+       "club-kid-film",
+       "Jordan Firstman",
+       [
+        "jordan-firstman"
+       ]
+      ],
+      [
+       0,
+       "is-god-is-film",
+       "Aleshea Harris",
+       [
+        "aleshea-harris"
+       ]
+      ],
+      [
+       0,
+       "maddie-s-secret",
+       "John Early",
+       [
+        "john-early-comedian"
+       ]
+      ]
+     ]
+    },
+    {
+     "k": "animal",
+     "n": "Mejor interpretación animal",
+     "p": 1,
+     "e": [
+      [
+       0,
+       "you-can-see-everything",
+       "El caballo de Amanda Seyfried",
+       []
+      ],
+      [
+       0,
+       "the-end-of-oak-street",
+       "Brisket y Buzzy (Starbuck)",
+       []
+      ],
+      [
+       0,
+       "wild-horse-nine",
+       "Los caballos",
+       []
+      ],
+      [
+       0,
+       "i-play-rocky",
+       "Riggs (Butkus)",
+       []
+      ],
+      [
+       0,
+       "the-odyssey-2026-film",
+       "Sawyer (Argos)",
+       []
+      ]
+     ]
+    },
+    {
+     "k": "lgbtq",
+     "n": "Mejor representación LGBTQIA+",
+     "p": 0,
+     "e": [
+      [
+       0,
+       "la-bola-negra",
+       "",
+       []
+      ],
+      [
+       0,
+       "club-kid-film",
+       "",
+       []
+      ],
+      [
+       0,
+       "elsinore-film",
+       "",
+       []
+      ],
+      [
+       0,
+       "tangles",
+       "",
+       []
+      ],
+      [
+       0,
+       "teenage-sex-and-death-at-camp-miasma",
+       "",
+       []
+      ]
+     ]
+    },
+    {
+     "k": "ogl",
+     "n": "Mejor representación de Nueva Jersey",
+     "p": 0,
+     "e": [
+      [
+       0,
+       "the-debut-2026-film",
+       "",
+       []
+      ],
+      [
+       0,
+       "the-devil-wears-prada-2",
+       "",
+       []
+      ],
+      [
+       0,
+       "disclosure-day",
+       "",
+       []
+      ],
+      [
+       0,
+       "i-play-rocky",
+       "",
+       []
+      ],
+      [
+       0,
+       "paper-tiger-2026-film",
+       "",
+       []
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
