@@ -173,7 +173,10 @@
     /* galas que solo anuncian ganador: mosaico con la categoría sobre cada nombre */
     var solo = function (c) { return c.e.every(function (e) { return e[0] === 1; }); }, only = a.c.filter(solo), rest = a.c.filter(function (c) { return !solo(c); });
     if (only.length < a.c.length * .7) { only = []; rest = a.c; }
-    return h + '<div class="rows">' + (only.length ? '<div class="cards wall">' + only.map(function (c) { return c.e.map(function (e) { return card(c, e, c.n); }).join(""); }).join("") + "</div>" : "") + rest.map(function (c) { return rowHTML(c.n, c, a); }).join("") + "</div>";
+    /* en el resto, primero todos los ganadores juntos y después cada categoría con sus nominados */
+    var ganan = only.length ? "" : a.c.map(function (c) { return gana(c).map(function (e) { return card(c, e, c.n); }).join(""); }).join("");
+    if (ganan) ganan = '<article class="row resumen"><div><h4>Quién ha ganado</h4><p>Los ganadores de cada categoría</p></div><div class="cards">' + ganan + '</div></article><div class="bloque"><h3>Categoría por categoría</h3><p>Quién ganó cada premio y quién estaba nominado.</p></div>';
+    return h + '<div class="rows">' + ganan + (only.length ? '<div class="cards wall">' + only.map(function (c) { return c.e.map(function (e) { return card(c, e, c.n); }).join(""); }).join("") + "</div>" : "") + rest.map(function (c) { return rowHTML(c.n, c, a); }).join("") + "</div>";
   }
   function note(c, a) {
     var w = c.e.filter(function (e) { return e[0] === 1; }).length, s = c.e.filter(function (e) { return e[0] === 2; }).length, n = c.e.length - w - s;
