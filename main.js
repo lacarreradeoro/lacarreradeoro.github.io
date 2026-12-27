@@ -202,17 +202,17 @@
   var PORPESO = A.slice().sort(function (x, y) { return peso(x) - peso(y); });
   /* al ver por categoría: peso de cada premio de cara a los Oscars, de mayor a menor.
      Gremios y grandes premios, críticos influyentes, resto de críticos y, al final, premios nacionales europeos */
-  var PESOCAT = ("oscars pga dga sag bafta cca globos wga ace asc adg cdg muahs cas mpse ves csa scl gms sdsa bsc soc nyfcc lafca nbr nsfc gotham spirit satellite astra " +
+  var PESOCAT = ("oscars pga dga sag bafta globos cca wga ace asc adg cdg muahs cas mpse ves csa scl gms sdsa bsc soc nyfcc lafca nbr nsfc gotham spirit satellite astra " +
     "cfca dfw wafca pcc pfcs bsfc sfbafcc tfca lfcc sefca nyfco efa bifa afcc sdfcs sfcs afca slfca ffcc pfcc ofcs bofca lvfcs kcfcc gafca mmcg hfcs ncfca cofca mnfca ifja njfcc ufca " +
     "dfcs ntfca mcfca ofcc cic iowafca portland pittfca gwnyfca cacf hawaii prca aafca dorian awfj bfcc wfcc oaffc leja ukfca dfcc vfcc pifc dfca " +
     "cesar david lola lumieres goya gaudi feroz forque cec").split(" ");
   /* los que más pesan en cada categoría, por delante del orden anterior */
   var PRIMERO = {
-    direccion: "oscars dga bafta cca globos", actor: "oscars sag bafta cca globos", actriz: "oscars sag bafta cca globos", actorsec: "oscars sag bafta cca globos", actrizsec: "oscars sag bafta cca globos",
-    reparto: "oscars sag csa bafta cca", guionor: "oscars wga bafta cca globos", guionad: "oscars wga bafta cca globos",
+    direccion: "oscars dga bafta globos cca", actor: "oscars sag bafta globos cca", actriz: "oscars sag bafta globos cca", actorsec: "oscars sag bafta globos cca", actrizsec: "oscars sag bafta globos cca",
+    reparto: "oscars sag csa bafta cca", guionor: "oscars wga bafta globos cca", guionad: "oscars wga bafta globos cca",
     fotografia: "oscars asc bafta cca bsc soc", montaje: "oscars ace bafta cca", arte: "oscars adg bafta cca sdsa", vestuario: "oscars cdg bafta cca", maquillaje: "oscars muahs bafta cca",
     sonido: "oscars cas mpse bafta cca", efectos: "oscars ves bafta cca", musica: "oscars bafta globos cca scl", cancion: "oscars globos cca scl gms",
-    animacion: "oscars pga bafta cca globos", documental: "oscars pga dga bafta", internacional: "oscars bafta globos cca efa", primera: "oscars dga bafta", stunts: "oscars sag cca ves"
+    animacion: "oscars pga bafta globos cca", documental: "oscars pga dga bafta", internacional: "oscars bafta globos cca efa", primera: "oscars dga bafta", stunts: "oscars sag cca ves"
   };
   function porCategoria(k) {
     var orden = (PRIMERO[k] || "oscars").split(" ").concat(PESOCAT);
