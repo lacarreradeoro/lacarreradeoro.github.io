@@ -238,7 +238,11 @@
     if (done.length) {
       h += '<article class="row"><div><h4>Quién ha ganado</h4><p>Por importancia de cara a los Oscars</p></div><div class="cards">' + done.map(function (x) { return x[1].e.filter(function (e) { return e[0] === 1; }).map(function (e) { return card(x[1], e, x[0].s + (x[1].k === "drama" || x[1].k === "comedia" ? " (" + x[1].k + ")" : "")); }).join(""); }).join("") + "</div></article>" + recuento(done);
     }
-    return h + all.map(function (x) { return rowHTML(x[0].s, x[1], x[0], subCat(x[1], x[0], label)); }).join("") + "</div>";
+    /* primero los que aún no tienen ganador, con su aviso; después los ya entregados */
+    var falta = function (x) { return !gana(x[1].de || x[1]).length; };
+    var bloque = function (t, p, L) { return L.length ? '<div class="bloque"><h3>' + t + "</h3><p>" + p + "</p></div>" + L.map(function (x) { return rowHTML(x[0].s, x[1], x[0], subCat(x[1], x[0], label)); }).join("") : ""; };
+    return h + bloque("Premios aún por entregar", "Ya se conocen los nominados, pero todavía no hay ganador. Toca esperar a la fecha de cada premio.", all.filter(falta)) +
+      bloque("Premios ya entregados", "Quién ganó cada premio y quién estaba nominado.", all.filter(function (x) { return !falta(x); })) + "</div>";
   }
   function render(scroll) {
     var g = state.mode === "gala", list = g ? grupos() : [["", CATS.filter(function (c) { return A.some(function (a) { return a.c.some(function (x) { return x.k === c[0]; }); }); })]];
