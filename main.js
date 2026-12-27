@@ -205,7 +205,7 @@
   var PESOCAT = ("oscars pga dga sag bafta globos cca wga ace asc adg cdg muahs cas mpse ves csa scl gms sdsa bsc soc nyfcc lafca nbr nsfc gotham spirit satellite astra " +
     "cfca dfw wafca pcc pfcs bsfc sfbafcc tfca lfcc sefca nyfco efa bifa afcc sdfcs sfcs afca slfca ffcc pfcc ofcs bofca lvfcs kcfcc gafca mmcg hfcs ncfca cofca mnfca ifja njfcc ufca " +
     "dfcs ntfca mcfca ofcc cic iowafca portland pittfca gwnyfca cacf hawaii prca aafca dorian awfj bfcc wfcc oaffc leja ukfca dfcc vfcc pifc dfca " +
-    "cesar david lola lumieres goya gaudi feroz forque cec").split(" ");
+    "cesar david lola goya lumieres gaudi feroz forque cec").split(" ");
   /* los que más pesan en cada categoría, por delante del orden anterior */
   var PRIMERO = {
     direccion: "oscars dga bafta globos cca", actor: "oscars sag bafta globos cca", actriz: "oscars sag bafta globos cca", actorsec: "oscars sag bafta globos cca", actrizsec: "oscars sag bafta globos cca",
