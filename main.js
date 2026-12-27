@@ -222,7 +222,7 @@
   /* categorías únicas que, al ver por categoría, se reparten: interpretación entre actor y actriz, guion entre original y adaptado */
   var REPARTE = { protagonista: { actor: "H", actriz: "M" }, secundario: { actorsec: "H", actrizsec: "M" }, guion: { guionor: "O", guionad: "A" } };
   /* galas cuya comedia no cuenta como mejor película al ver por categoría */
-  var COMEDIA_APARTE = { slfca: 1, cca: 1 };
+  var COMEDIA_APARTE = { slfca: 1, cca: 1, pcc: 1 };
   function parte(c, k, a) {
     if (k === "pelicula" && c.k === "comedia" && COMEDIA_APARTE[a.id]) return null;
     if (c.k === k || k === "pelicula" && (c.k === "drama" || c.k === "comedia") || k === "primera" && c.k === "debut") return c;
