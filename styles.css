@@ -124,10 +124,10 @@ h2{font:500 clamp(2rem,4.6vw,3.7rem)/1.03 var(--display);letter-spacing:-.018em;
 .card .tag+strong{margin-top:.1rem}
 .ph{display:grid;place-items:center;width:100%;height:100%;padding:.6rem;text-align:center;font:italic 500 1.12rem/1.15 var(--display);color:var(--gold);background:radial-gradient(90% 60% at 50% 20%,rgba(217,178,95,.2),transparent),var(--bg-3);overflow-wrap:anywhere}
 .win .ph{font-size:1.6rem}
-/* al ver por categoría, los ganadores van al mismo tamaño que los nominados */
-.porcat .card.win{--cw:122px}
-.porcat .card.win strong{font-size:1.0625rem;line-height:1.22}
-.porcat .win .ph{font-size:1.12rem}
+/* al ver por categoría y en el resumen de ganadores de cada premio, los ganadores van al mismo tamaño que los nominados */
+.porcat .card.win,.resumen .card.win{--cw:122px}
+.porcat .card.win strong,.resumen .card.win strong{font-size:1.0625rem;line-height:1.22}
+.porcat .win .ph,.resumen .win .ph{font-size:1.12rem}
 /* aviso que separa los premios por entregar de los ya entregados */
 .bloque{padding:3.4rem 0 1.3rem;border-bottom:1px solid var(--gold)}
 .bloque h3{font:500 clamp(1.6rem,3vw,2.3rem)/1.1 var(--display);text-wrap:balance}
@@ -199,7 +199,7 @@ h2{font:500 clamp(2rem,4.6vw,3.7rem)/1.03 var(--display);letter-spacing:-.018em;
   .tally{columns:1}
   .cards.wall{display:grid;grid-template-columns:1fr 1fr;margin:0;padding:1.6rem 0;gap:1.8rem 1rem}.cards.wall .card{width:100%}
   .card strong{font-size:.98rem;margin-top:.45rem}.card small,.card .tag{font-size:.88rem}
-  .cards:not(.wall) .card.win strong{font-size:1.08rem}.porcat .cards .card.win strong{font-size:.98rem}.cards:not(.wall) .ph{font-size:.95rem;padding:.4rem}
+  .cards:not(.wall) .card.win strong{font-size:1.08rem}.porcat .cards .card.win strong,.resumen .cards:not(.wall) .card.win strong{font-size:.98rem}.cards:not(.wall) .ph{font-size:.95rem;padding:.4rem}
   .wait dl{grid-template-columns:1fr;gap:.1rem}.wait dt{white-space:normal}.wait dd{margin-bottom:.9rem}
   .boards{grid-template-columns:1fr}
   .prof{grid-template-columns:96px 1fr;gap:1.1rem}.prof h3{font-size:1.6rem}
