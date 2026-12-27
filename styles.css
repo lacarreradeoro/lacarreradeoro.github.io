@@ -152,6 +152,18 @@ h2{font:500 clamp(2rem,4.6vw,3.7rem)/1.03 var(--display);letter-spacing:-.018em;
 .board .no{font:500 1.8rem/1 var(--display);color:var(--gold-hi);font-variant-numeric:lining-nums tabular-nums}
 .board button:hover .nm{color:var(--gold-hi)}
 
+/* predicción */
+.pred-body{padding:0 var(--pad)}
+.pred .row:first-child{padding-top:0}
+.prob{display:block;margin-top:.45rem;font-size:.94rem;line-height:1.3;color:var(--mute)}
+.prob b{font:500 1.35rem/1 var(--display);color:var(--gold-hi);font-variant-numeric:lining-nums}
+.prob i{display:block;height:4px;margin-top:.35rem;background:linear-gradient(var(--gold),var(--gold)) 0 0/var(--v) 100% no-repeat var(--bg-3)}
+.prob.nom{margin-top:.3rem}
+.row .cerca{color:var(--mute);margin-top:.9rem;font-size:.97rem}
+.pred-note{padding:1.8rem var(--pad) 0;color:var(--mute);max-width:calc(62rem + 2*var(--pad))}
+.pred .card small{overflow-wrap:anywhere}
+.hero-pred{margin-top:.5rem}
+
 /* dialogs */
 .sheet{border:1px solid var(--gold-lo);background:var(--bg-2);color:var(--text);width:min(780px,calc(100vw - 2rem));max-height:88vh;padding:clamp(1.3rem,4vw,2.4rem);overflow:auto;overscroll-behavior:contain}
 .sheet::backdrop{background:rgba(5,4,2,.84)}
@@ -202,6 +214,7 @@ h2{font:500 clamp(2rem,4.6vw,3.7rem)/1.03 var(--display);letter-spacing:-.018em;
   .cards:not(.wall) .card.win strong{font-size:1.08rem}.porcat .cards .card.win strong,.resumen .cards:not(.wall) .card.win strong{font-size:.98rem}.cards:not(.wall) .ph{font-size:.95rem;padding:.4rem}
   .wait dl{grid-template-columns:1fr;gap:.1rem}.wait dt{white-space:normal}.wait dd{margin-bottom:.9rem}
   .boards{grid-template-columns:1fr}
+  .prob{font-size:.86rem}.prob b{font-size:1.15rem}
   .prof{grid-template-columns:96px 1fr;gap:1.1rem}.prof h3{font-size:1.6rem}
   .prof .more{grid-column:1/-1}
 }

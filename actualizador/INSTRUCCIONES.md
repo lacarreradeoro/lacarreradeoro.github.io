@@ -28,6 +28,7 @@ La web es la raíz de este repositorio y se publica sola en https://lacarreradeo
 - En película internacional (`internacional`, `top5int`) sale debajo solo el país, en español, sin nombres. Es uno por película, el que la presenta a los Oscars (o el principal de la producción si no la presenta nadie), y va en su ficha: `"pais": "Japón"` si es nueva, o `"paises": { "id-pelicula": "Japón" }`, al lado de `films`, si ya existe. Sin país no se acepta.
 - En banda sonora, *Behemoth!* lleva siempre `The Behemoth! Collective`, nunca la lista de compositores.
 - `pelicula` es solo para el premio a la mejor película del año. Una categoría con otro alcance (comedia, cine de mujeres, en inglés, irlandesa, independiente) lleva su propia clave, para que no cuente como mejor película.
+- La predicción de los Oscars se recalcula sola con los datos: no hay que tocar nada ni editar `lib/prediccion.js`. Para que reconozca a los nominados de los Oscars, usar estas claves en la gala `oscars`: `pelicula`, `direccion`, `actor`, `actriz`, `actorsec`, `actrizsec`, `guionor`, `guionad`, `internacional`, `fotografia`, `montaje`, `arte`, `musica`, `cancion`, `vestuario`, `maquillaje`, `sonido`, `efectos`, `animacion`, `casting`, `documental`, `corto`, `cortoanim`, `cortodoc`.
 - Calendarios donde mirar fechas y resultados de los críticos sin fecha: Next Best Picture (nextbestpicture.com/awards-calendar-2026-2027/) y Filmotomy (filmotomy.com/2026-2027-awards-season-calendar/).
 
 ## Formato de los cambios

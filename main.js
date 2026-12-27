@@ -2,6 +2,7 @@
   "use strict";
   var D = window.__CARRERA__;
   if (!D) return;
+  var Q = window.__PREDICCION__ || { preseleccion: {}, quinielas: {}, titulos: {} };
   var F = D.films, P = D.people, A = D.awards, TODAY = D.hoy;
   /* por fecha; las que aún no la han anunciado, al final */
   A.sort(function (x, y) { return (x.d || "9") < (y.d || "9") ? -1 : (x.d || "9") > (y.d || "9") ? 1 : 0; });
@@ -292,6 +293,109 @@
     });
   }
 
+  /* ---- predicción de los Oscars ----
+     Se calcula sola con los premios de datos.js: cada victoria y cada candidatura suma según la importancia del premio
+     para los Oscars (el mismo orden PRIMERO y PESOCAT de la vista por categoría). Las quinielas de lib/prediccion.js dan
+     el punto de partida y pesan menos cuantos más premios se entregan. Con los nominados de la Academia ya anunciados
+     solo compiten ellos, y con los ganadores se muestra quién ganó. */
+  var OSCAR = [["pelicula", "Mejor película", 10], ["direccion", "Mejor dirección", 5], ["actor", "Mejor actor", 5], ["actriz", "Mejor actriz", 5], ["actorsec", "Mejor actor de reparto", 5], ["actrizsec", "Mejor actriz de reparto", 5],
+    ["guionor", "Mejor guion original", 5], ["guionad", "Mejor guion adaptado", 5], ["internacional", "Mejor película internacional", 5], ["fotografia", "Mejor fotografía", 5], ["montaje", "Mejor montaje", 5], ["arte", "Mejor diseño de producción", 5],
+    ["musica", "Mejor banda sonora", 5], ["cancion", "Mejor canción", 5], ["vestuario", "Mejor vestuario", 5], ["maquillaje", "Mejor maquillaje y peluquería", 5], ["sonido", "Mejor sonido", 5], ["efectos", "Mejores efectos visuales", 5],
+    ["animacion", "Mejor película de animación", 5], ["casting", "Mejor casting", 5], ["documental", "Mejor documental", 5], ["corto", "Mejor cortometraje de ficción", 5], ["cortoanim", "Mejor cortometraje de animación", 5], ["cortodoc", "Mejor cortometraje documental", 5]];
+  var LISTAS = { top10: "pelicula", top5int: "internacional", top5doc: "documental" }; /* selecciones del año: cuentan como candidatura */
+  var QUINIELA_GANA = 40, QUINIELA_NOMINA = 50; /* cuánto pesan las quinielas, en los mismos puntos que los premios */
+  /* puntos de un premio: los decisivos de la categoría, de 16 a 7; después va bajando hasta casi nada en los nacionales */
+  function puntos(a, k) {
+    var i = (PRIMERO[k] || "oscars pga bafta globos cca").split(" ").indexOf(a.id), j = PESOCAT.indexOf(a.id);
+    if (i > 0) return 16 * Math.pow(.85, i - 1);
+    return j < 0 ? .1 : j < 18 ? 6 : 3.2 * Math.exp((18 - j) / 20);
+  }
+  function tituloPred(id) { return F[id] ? F[id].t : Q.titulos[id] || id; }
+  function predecir(k, plazas) {
+    var L = {}, pre = Q.preseleccion[k], interp = /^act/.test(k), total = 0, posible = 0;
+    var osc = A.filter(function (a) { return a.id === "oscars"; })[0], real = osc && osc.c.filter(function (c) { return c.k === k; })[0];
+    /* una candidatura por película; en interpretación, una por persona y película */
+    var claves = function (e) { return !interp ? e[1] ? [e[1]] : [] : e[1] ? (e[3].length ? e[3] : [e[2]]).map(function (p) { return p + "|" + e[1]; }) : []; };
+    var cand = function (id) { return L[id] || (L[id] = { id: id, g: 0, n: 0, qg: 0, qn: 0, w: 0, prem: [] }); };
+    var vale = function (id) { return !pre || pre.indexOf(id) >= 0; };
+    A.forEach(function (a) {
+      if (a.id === "oscars") return;
+      var mejor = {}, w = puntos(a, k), ganadas = 0, varias = false;
+      a.c.forEach(function (x) {
+        var c = LISTAS[x.k] === k ? x : parte(x, k, a); if (!c) return;
+        if (gana(c).length) ganadas++;
+        if (c.e.length > 1) varias = true;
+        c.e.forEach(function (e) {
+          claves(e).forEach(function (id) {
+            /* persona del otro sexo en una candidatura conjunta de una categoría única */
+            var per = c.de && interp && P[id.split("|")[0]];
+            if (!vale(id) || per && per.g !== (REPARTE[c.de.k][k])) return;
+            if (!mejor[id] || e[0] === 1) mejor[id] = { st: e[0], e: e };
+          });
+        });
+      });
+      var ids = Object.keys(mejor); if (!ids.length) return;
+      posible += varias ? w : w * .4;
+      ids.forEach(function (id) {
+        var o = cand(id), m = mejor[id], g = m.st === 1 ? w * (ganadas > 1 ? .7 : 1) : w * .12;
+        o.g += g; total += g; o.n += w;
+        if (m.st === 1) o.prem.push(a);
+        if (w > o.w && (m.e[2] || !o.e)) { o.w = w; o.e = m.e; }
+      });
+    });
+    var sumaQ = 0;
+    (Q.quinielas[k] || []).forEach(function (q) { var o = cand(q[0]); o.qg = q[1]; o.qn = q[2] / 100; sumaQ += q[1]; });
+    if (real) {
+      /* las fichas de los cortos pueden estrenarse con otro id: se reconocen por el título */
+      var oficiales = {};
+      real.e.forEach(function (e) {
+        claves(e).forEach(function (id) {
+          var o = L[id] || Object.keys(L).map(function (x) { return L[x]; }).filter(function (x) { return !interp && !F[x.id] && F[id] && norm(tituloPred(x.id)) === norm(F[id].o); })[0] || cand(id);
+          o.id = id; o.e = e; o.oficial = e[0] === 1 ? 2 : 1; oficiales[id] = o;
+        });
+      });
+      L = oficiales;
+    }
+    var T = Object.keys(L).map(function (id) { return L[id]; });
+    T.forEach(function (o) {
+      o.s = Math.max(1e-4, (QUINIELA_NOMINA * o.qn + posible * Math.min(1, o.n / (posible || 1))) / (QUINIELA_NOMINA + posible));
+      o.v = Math.max(1e-5, (QUINIELA_GANA * o.qg / (sumaQ || 1) + o.g) / (QUINIELA_GANA + total));
+    });
+    /* % de nominación: se ajusta para que entre todos sumen las plazas que hay */
+    var lo = 1e-5, hi = 10, pn = function (o, c) { return 1 / (1 + Math.pow(c / o.s, 3.5)); };
+    for (var i = 0; i < 50; i++) { var c = Math.sqrt(lo * hi); if (T.reduce(function (s, o) { return s + pn(o, c); }, 0) > plazas) lo = c; else hi = c; }
+    T.forEach(function (o) { o.pn = real ? 1 : pn(o, lo); });
+    /* % de victoria: solo puede ganar quien esté nominado */
+    var sv = 0;
+    T.forEach(function (o) { o.pv = Math.pow(o.v, 1.3) * o.pn; sv += o.pv; });
+    T.forEach(function (o) { o.pv = o.pv / sv; if (!o.e) o.e = [0, o.id.split("|").pop(), interp && P[o.id.split("|")[0]] ? P[o.id.split("|")[0]].n : "", interp ? [o.id.split("|")[0]] : []]; if (interp && o.e[3].length > 1) o.e = [0, o.e[1], P[o.id.split("|")[0]].n, [o.id.split("|")[0]]]; });
+    T.sort(function (a, b) { return b.pn - a.pn || b.pv - a.pv; });
+    var dentro = T.slice(0, real ? T.length : plazas);
+    dentro.sort(function (a, b) { return (b.oficial === 2) - (a.oficial === 2) || b.pv - a.pv; });
+    return { dentro: dentro, cerca: real ? [] : T.slice(plazas, plazas + 3), real: !!real, fin: dentro.some(function (o) { return o.oficial === 2; }) };
+  }
+  function pct(v) { v = Math.min(98, Math.round(v * 100)); return v < 1 ? "&lt;1&nbsp;%" : v + "&nbsp;%"; }
+  function initPred() {
+    var K = OSCAR.map(function (x) { return { k: x[0], n: x[1], r: predecir(x[0], x[2]) }; });
+    var tarjeta = function (x, o, tag, sub) {
+      var c = { k: x.k, n: x.n, p: /^(act|direccion)/.test(x.k) ? 1 : 0 }, e = [tag ? 1 : 0, o.e[1], o.e[2], o.e[3]], h;
+      if (F[e[1]]) h = card(c, e, typeof tag === "string" ? tag : "");
+      else h = '<div class="card' + (e[0] ? " win" : "") + '"><span class="pic"><span><span class="ph">' + esc(tituloPred(e[1])) + "</span></span></span>" + (typeof tag === "string" ? '<span class="tag">' + esc(tag) + "</span>" : "") + "<strong>" + esc(tituloPred(e[1])) + "</strong></div>";
+      return h.replace(/<\/(button|div)>$/, sub + "</$1>");
+    };
+    var victoria = function (o) { return '<span class="prob"><b>' + pct(o.pv) + '</b> de ganar<i style="--v:' + (o.pv * 100).toFixed(1) + '%"></i></span>'; };
+    var fin = K.every(function (x) { return x.r.fin; }), real = K.some(function (x) { return x.r.real; });
+    $("[data-pred-sum]").textContent = fin ? "La Academia ya ha entregado sus premios." : (real ? "La Academia ya ha anunciado sus nominados. Este es el porcentaje de ganar que tiene cada uno" : "Quién estaría nominado y quién ganaría si los Oscars fueran hoy") + ", con los premios entregados hasta el " + fecha(TODAY, 1) + ".";
+    $("[data-pred]").innerHTML = '<div class="rows porcat"><article class="row"><div><h4>' + (fin ? "Quién ha ganado" : "Quién ganaría hoy") + "</h4><p>" + (fin ? "Los ganadores de cada categoría" : "El favorito de cada categoría y sus opciones") + '</p></div><div class="cards">' +
+      K.map(function (x) { return x.r.dentro.filter(function (o, i) { return x.r.fin ? o.oficial === 2 : !i; }).map(function (o) { return tarjeta(x, o, x.n, x.r.fin ? "" : victoria(o)); }).join(""); }).join("") + "</div></article>" +
+      '<div class="bloque"><h3>Nominados por categoría</h3><p>' + (real ? "Los nominados de la Academia, con el favorito en primer lugar." : "Los nominados más probables, con el favorito en primer lugar. Debajo de cada uno, sus opciones de ganar y de conseguir la nominación.") + "</p></div>" +
+      K.map(function (x) {
+        return '<article class="row"><div><h4>' + esc(x.n) + "</h4><p>" + (x.r.real ? plural(x.r.dentro.length, "nominado", "nominados") : plural(x.r.dentro.length, "nominado probable", "nominados probables")) + "</p>" +
+          (x.r.cerca.length ? '<p class="cerca">Se quedan cerca: ' + x.r.cerca.map(function (o) { return esc(/^act/.test(x.k) ? o.e[2] : tituloPred(o.e[1])) + " (" + pct(o.pn) + ")"; }).join(", ") + "</p>" : "") +
+          '</div><div class="cards">' + x.r.dentro.map(function (o, i) { return tarjeta(x, o, x.r.fin ? o.oficial === 2 : !i, x.r.fin ? "" : victoria(o) + (x.r.real ? "" : '<span class="prob nom">' + pct(o.pn) + " de nominación</span>")); }).join("") + "</div></article>";
+      }).join("") + "</div>";
+  }
+
   /* ---- marcador ---- */
   function initBoards() {
     [["films", "f", ranking("f", 10)], ["people", "p", ranking("p", 10, function (x) { return x.act; })]].forEach(function (b) {
@@ -334,5 +438,5 @@
   }
   function initNav() { var n = $("[data-nav]"), f = function () { n.classList.toggle("is-solid", scrollY > 30); }; f(); addEventListener("scroll", f, { passive: true }); }
 
-  safe(initNav, "nav"); safe(initCount, "count"); safe(initReel, "reel"); safe(initCal, "cal"); safe(initExplorer, "explorer"); safe(initBoards, "boards"); safe(initDialogs, "dialogs");
+  safe(initNav, "nav"); safe(initCount, "count"); safe(initReel, "reel"); safe(initCal, "cal"); safe(initExplorer, "explorer"); safe(initBoards, "boards"); safe(initPred, "pred"); safe(initDialogs, "dialogs");
 })();
