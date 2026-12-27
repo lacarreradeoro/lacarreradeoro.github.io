@@ -184,7 +184,7 @@
     return (w > 1 ? w + " ganadores y " : "Ganador y ") + plural(n, "nominado", "nominados");
   }
   function rowHTML(t, c, a, sub) { return '<article class="row"><div><h4>' + esc(t) + "</h4><p>" + esc(sub || note(c, a)) + '</p></div><div class="cards">' + c.e.map(function (e) { return card(c, e); }).join("") + "</div></article>"; }
-  /* peso de cada premio de cara a los Oscars, de mayor a menor */
+  /* orden de los premios en el selector por premio; al ver por categoría mandan PESOCAT y PRIMERO */
   var PESO = ("oscars globos bafta cca sag dga pga wga ace asc adg cdg muahs cas mpse ves csa scl gms sdsa bsc soc nyfcc lafca nbr gotham spirit efa satellite astra " +
     "cfca bsfc lfcc sfbafcc tfca wafca nyfco bifa sfcs sdfcs dfw afca slfca ffcc gafca goya cesar david lola forque gaudi feroz lumieres " +
     "nsfc sefca afcc kcfcc mmcg pcc pfcs ifja lvfcs bofca pfcc mnfca ufca hfcs ncfca cofca mcfca ofcc dfcs ntfca cic hawaii iowafca portland njfcc pittfca gwnyfca cacf prca ukfca dorian ofcs aafca awfj bfcc oaffc wfcc dfcc vfcc leja pifc dfca cec").split(" ");
@@ -200,6 +200,25 @@
   }
   function peso(a) { var i = PESO.indexOf(a.id); return i < 0 ? 999 : i; }
   var PORPESO = A.slice().sort(function (x, y) { return peso(x) - peso(y); });
+  /* al ver por categoría: peso de cada premio de cara a los Oscars, de mayor a menor.
+     Gremios y grandes premios, críticos influyentes, resto de críticos y, al final, premios nacionales europeos */
+  var PESOCAT = ("oscars pga dga sag bafta cca globos wga ace asc adg cdg muahs cas mpse ves csa scl gms sdsa bsc soc nyfcc lafca nbr nsfc gotham spirit satellite astra " +
+    "cfca dfw wafca pcc pfcs bsfc sfbafcc tfca lfcc sefca nyfco efa bifa afcc sdfcs sfcs afca slfca ffcc pfcc ofcs bofca lvfcs kcfcc gafca mmcg hfcs ncfca cofca mnfca ifja njfcc ufca " +
+    "dfcs ntfca mcfca ofcc cic iowafca portland pittfca gwnyfca cacf hawaii prca aafca dorian awfj bfcc wfcc oaffc leja ukfca dfcc vfcc pifc dfca " +
+    "cesar david lola lumieres goya gaudi feroz forque cec").split(" ");
+  /* los que más pesan en cada categoría, por delante del orden anterior */
+  var PRIMERO = {
+    direccion: "oscars dga bafta cca globos", actor: "oscars sag bafta cca globos", actriz: "oscars sag bafta cca globos", actorsec: "oscars sag bafta cca globos", actrizsec: "oscars sag bafta cca globos",
+    reparto: "oscars sag csa bafta cca", guionor: "oscars wga bafta cca globos", guionad: "oscars wga bafta cca globos",
+    fotografia: "oscars asc bafta cca bsc soc", montaje: "oscars ace bafta cca", arte: "oscars adg bafta cca sdsa", vestuario: "oscars cdg bafta cca", maquillaje: "oscars muahs bafta cca",
+    sonido: "oscars cas mpse bafta cca", efectos: "oscars ves bafta cca", musica: "oscars bafta globos cca scl", cancion: "oscars globos cca scl gms",
+    animacion: "oscars pga bafta cca globos", documental: "oscars pga dga bafta", internacional: "oscars bafta globos cca efa", primera: "oscars dga bafta", stunts: "oscars sag cca ves"
+  };
+  function porCategoria(k) {
+    var orden = (PRIMERO[k] || "oscars").split(" ").concat(PESOCAT);
+    var pos = function (a) { var i = orden.indexOf(a.id); return i < 0 ? 999 : i; };
+    return A.slice().sort(function (x, y) { return pos(x) - pos(y); });
+  }
   /* categorías únicas que, al ver por categoría, se reparten: interpretación entre actor y actriz, guion entre original y adaptado */
   var REPARTE = { protagonista: { actor: "H", actriz: "M" }, secundario: { actorsec: "H", actrizsec: "M" }, guion: { guionor: "O", guionad: "A" } };
   /* galas cuya comedia no cuenta como mejor película al ver por categoría */
@@ -233,7 +252,7 @@
   }
   function catHTML(k) {
     var label = CATS.filter(function (c) { return c[0] === k; })[0][1], all = [], done = [], open = 0;
-    PORPESO.forEach(function (a) { a.c.forEach(function (x) { var c = parte(x, k, a); if (!c) return; all.push([a, c]); if (gana(c).length) done.push([a, c]); else if (!gana(x).length) open++; }); });
+    porCategoria(k).forEach(function (a) { a.c.forEach(function (x) { var c = parte(x, k, a); if (!c) return; all.push([a, c]); if (gana(c).length) done.push([a, c]); else if (!gana(x).length) open++; }); });
     var h = '<div class="gala"><div><h3>' + esc(label) + "</h3><p>" + plural(done.length, "premio entregado", "premios entregados") + " y " + open + ' por decidir</p></div></div><div class="rows porcat">';
     if (done.length) {
       h += '<article class="row"><div><h4>Quién ha ganado</h4><p>Por importancia de cara a los Oscars</p></div><div class="cards">' + done.map(function (x) { return x[1].e.filter(function (e) { return e[0] === 1; }).map(function (e) { return card(x[1], e, x[0].s + (x[1].k === "drama" || x[1].k === "comedia" ? " (" + x[1].k + ")" : "")); }).join(""); }).join("") + "</div></article>" + recuento(done);
