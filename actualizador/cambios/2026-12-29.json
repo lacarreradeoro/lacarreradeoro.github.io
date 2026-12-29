@@ -1,0 +1,81 @@
+{
+ "awards": [
+  {
+   "id": "gafca",
+   "ganadores": [
+    {
+     "cat": "Mejor película",
+     "film": "the-odyssey-2026-film"
+    },
+    {
+     "cat": "Mejor dirección",
+     "film": "the-odyssey-2026-film"
+    },
+    {
+     "cat": "Mejor actor",
+     "film": "wild-horse-nine"
+    },
+    {
+     "cat": "Mejor actriz",
+     "film": "obsession-2025-film"
+    },
+    {
+     "cat": "Mejor actor de reparto",
+     "film": "artificial-2026-film"
+    },
+    {
+     "cat": "Mejor actriz de reparto",
+     "film": "you-can-see-everything"
+    },
+    {
+     "cat": "Mejor guion original",
+     "film": "wild-horse-nine"
+    },
+    {
+     "cat": "Mejor guion adaptado",
+     "film": "project-hail-mary-film"
+    },
+    {
+     "cat": "Mejor fotografía",
+     "film": "the-odyssey-2026-film"
+    },
+    {
+     "cat": "Mejor diseño de producción",
+     "film": "the-odyssey-2026-film"
+    },
+    {
+     "cat": "Mejor banda sonora",
+     "film": "the-odyssey-2026-film"
+    },
+    {
+     "cat": "Mejor canción",
+     "film": "the-debut-2026-film"
+    },
+    {
+     "cat": "Mejor reparto",
+     "film": "the-odyssey-2026-film"
+    },
+    {
+     "cat": "Mejor película internacional",
+     "film": "possible-love"
+    },
+    {
+     "cat": "Mejor película de animación",
+     "film": "wildwood-film"
+    },
+    {
+     "cat": "Mejor documental",
+     "film": "you-can-see-everything"
+    },
+    {
+     "cat": "Mejor interpretación revelación",
+     "persona": "inde-navarrette"
+    },
+    {
+     "cat": "Premio Oglethorpe al cine de Georgia",
+     "film": "i-love-boosters"
+    }
+   ]
+  }
+ ]
+}
