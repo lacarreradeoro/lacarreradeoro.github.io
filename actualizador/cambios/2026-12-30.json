@@ -1,0 +1,569 @@
+{
+ "people": {
+  "reggie-absalom": {
+   "n": "Reggie Absalom"
+  }
+ },
+ "awards": [
+  {
+   "id": "ntfca",
+   "d": "2026-12-29",
+   "nominados": [
+    {
+     "k": "pelicula",
+     "n": "Mejor película",
+     "p": 0,
+     "e": [
+      [
+       1,
+       "wild-horse-nine",
+       "",
+       []
+      ],
+      [
+       0,
+       "the-odyssey-2026-film",
+       "",
+       []
+      ],
+      [
+       0,
+       "project-hail-mary-film",
+       "",
+       []
+      ],
+      [
+       0,
+       "you-can-see-everything",
+       "",
+       []
+      ],
+      [
+       0,
+       "i-play-rocky",
+       "",
+       []
+      ],
+      [
+       0,
+       "the-debut-2026-film",
+       "",
+       []
+      ]
+     ]
+    },
+    {
+     "k": "direccion",
+     "n": "Mejor dirección",
+     "p": 1,
+     "e": [
+      [
+       1,
+       "the-odyssey-2026-film",
+       "Christopher Nolan",
+       [
+        "christopher-nolan"
+       ]
+      ],
+      [
+       0,
+       "you-can-see-everything",
+       "Nathan Fielder y Lance Oppenheim",
+       [
+        "nathan-fielder",
+        "lance-oppenheim"
+       ]
+      ],
+      [
+       0,
+       "the-debut-2026-film",
+       "Jesse Eisenberg",
+       [
+        "jesse-eisenberg"
+       ]
+      ],
+      [
+       0,
+       "wild-horse-nine",
+       "Martin McDonagh",
+       [
+        "martin-mcdonagh"
+       ]
+      ],
+      [
+       0,
+       "the-invite",
+       "Olivia Wilde",
+       [
+        "olivia-wilde"
+       ]
+      ]
+     ]
+    },
+    {
+     "k": "actor",
+     "n": "Mejor actor",
+     "p": 1,
+     "e": [
+      [
+       1,
+       "wild-horse-nine",
+       "John Malkovich",
+       [
+        "john-malkovich"
+       ]
+      ],
+      [
+       0,
+       "the-odyssey-2026-film",
+       "Matt Damon",
+       [
+        "matt-damon"
+       ]
+      ],
+      [
+       0,
+       "i-play-rocky",
+       "Anthony Ippolito",
+       [
+        "anthony-ippolito"
+       ]
+      ],
+      [
+       0,
+       "primetime-film",
+       "Robert Pattinson",
+       [
+        "robert-pattinson"
+       ]
+      ],
+      [
+       0,
+       "elsinore-film",
+       "Andrew Scott",
+       [
+        "andrew-scott-actor"
+       ]
+      ]
+     ]
+    },
+    {
+     "k": "actriz",
+     "n": "Mejor actriz",
+     "p": 1,
+     "e": [
+      [
+       1,
+       "the-debut-2026-film",
+       "Julianne Moore",
+       [
+        "julianne-moore"
+       ]
+      ],
+      [
+       0,
+       "obsession-2025-film",
+       "Inde Navarrette",
+       [
+        "inde-navarrette"
+       ]
+      ],
+      [
+       0,
+       "wicker-film",
+       "Olivia Colman",
+       [
+        "olivia-colman"
+       ]
+      ],
+      [
+       0,
+       "the-invite",
+       "Olivia Wilde",
+       [
+        "olivia-wilde"
+       ]
+      ],
+      [
+       0,
+       "fjord-film",
+       "Renate Reinsve",
+       [
+        "renate-reinsve"
+       ]
+      ]
+     ]
+    },
+    {
+     "k": "actorsec",
+     "n": "Mejor actor de reparto",
+     "p": 1,
+     "e": [
+      [
+       1,
+       "the-debut-2026-film",
+       "Paul Giamatti",
+       [
+        "paul-giamatti"
+       ]
+      ],
+      [
+       0,
+       "the-odyssey-2026-film",
+       "John Leguizamo",
+       [
+        "john-leguizamo"
+       ]
+      ],
+      [
+       0,
+       "wild-horse-nine",
+       "Sam Rockwell",
+       [
+        "sam-rockwell"
+       ]
+      ],
+      [
+       0,
+       "the-invite",
+       "Edward Norton",
+       [
+        "edward-norton"
+       ]
+      ],
+      [
+       0,
+       "tony-2026-film",
+       "Antonio Banderas",
+       [
+        "antonio-banderas"
+       ]
+      ]
+     ]
+    },
+    {
+     "k": "actrizsec",
+     "n": "Mejor actriz de reparto",
+     "p": 1,
+     "e": [
+      [
+       1,
+       "you-can-see-everything",
+       "Amanda Seyfried",
+       [
+        "amanda-seyfried"
+       ]
+      ],
+      [
+       0,
+       "the-odyssey-2026-film",
+       "Anne Hathaway",
+       [
+        "anne-hathaway"
+       ]
+      ],
+      [
+       0,
+       "the-odyssey-2026-film",
+       "Samantha Morton",
+       [
+        "samantha-morton"
+       ]
+      ],
+      [
+       0,
+       "the-invite",
+       "Penélope Cruz",
+       [
+        "penelope-cruz"
+       ]
+      ],
+      [
+       0,
+       "all-of-a-sudden-2026-film",
+       "Tao Okamoto",
+       [
+        "tao-okamoto"
+       ]
+      ]
+     ]
+    },
+    {
+     "k": "guion",
+     "n": "Mejor guion",
+     "p": 0,
+     "e": [
+      [
+       1,
+       "wild-horse-nine",
+       "Martin McDonagh",
+       []
+      ],
+      [
+       0,
+       "the-debut-2026-film",
+       "Jesse Eisenberg",
+       []
+      ],
+      [
+       0,
+       "the-odyssey-2026-film",
+       "Christopher Nolan",
+       []
+      ],
+      [
+       0,
+       "the-invite",
+       "Will McCormack y Rashida Jones",
+       []
+      ],
+      [
+       0,
+       "obsession-2025-film",
+       "Curry Barker",
+       []
+      ]
+     ]
+    },
+    {
+     "k": "fotografia",
+     "n": "Mejor fotografía",
+     "p": 0,
+     "e": [
+      [
+       1,
+       "the-odyssey-2026-film",
+       "Hoyte van Hoytema",
+       []
+      ],
+      [
+       0,
+       "project-hail-mary-film",
+       "Greig Fraser",
+       []
+      ],
+      [
+       0,
+       "dune-part-three",
+       "Linus Sandgren",
+       []
+      ],
+      [
+       0,
+       "wild-horse-nine",
+       "Ben Davis",
+       []
+      ],
+      [
+       0,
+       "werwulf",
+       "Jarin Blaschke",
+       []
+      ]
+     ]
+    },
+    {
+     "k": "internacional",
+     "n": "Mejor película en lengua extranjera",
+     "p": 0,
+     "e": [
+      [
+       1,
+       "la-bola-negra",
+       "",
+       []
+      ],
+      [
+       0,
+       "all-of-a-sudden-2026-film",
+       "",
+       []
+      ],
+      [
+       0,
+       "fjord-film",
+       "",
+       []
+      ],
+      [
+       0,
+       "possible-love",
+       "",
+       []
+      ],
+      [
+       0,
+       "fatherland-2026-film",
+       "",
+       []
+      ]
+     ]
+    },
+    {
+     "k": "documental",
+     "n": "Mejor documental",
+     "p": 0,
+     "e": [
+      [
+       1,
+       "you-can-see-everything",
+       "",
+       []
+      ],
+      [
+       0,
+       "naza-film",
+       "",
+       []
+      ],
+      [
+       0,
+       "once-upon-a-time-in-harlem",
+       "",
+       []
+      ],
+      [
+       0,
+       "american-doctor",
+       "",
+       []
+      ],
+      [
+       0,
+       "musk-film",
+       "",
+       []
+      ],
+      [
+       0,
+       "the-history-of-concrete",
+       "",
+       []
+      ]
+     ]
+    },
+    {
+     "k": "animacion",
+     "n": "Mejor película de animación",
+     "p": 0,
+     "e": [
+      [
+       1,
+       "wildwood-film",
+       "",
+       []
+      ],
+      [
+       0,
+       "toy-story-5",
+       "",
+       []
+      ],
+      [
+       0,
+       "coyote-vs-acme",
+       "",
+       []
+      ],
+      [
+       0,
+       "hoppers-film",
+       "",
+       []
+      ],
+      [
+       0,
+       "forgotten-island",
+       "",
+       []
+      ]
+     ]
+    },
+    {
+     "k": "revelacion",
+     "n": "Mejor interpretación revelación",
+     "p": 1,
+     "e": [
+      [
+       1,
+       "obsession-2025-film",
+       "Inde Navarrette",
+       [
+        "inde-navarrette"
+       ]
+      ],
+      [
+       0,
+       "i-play-rocky",
+       "Anthony Ippolito",
+       [
+        "anthony-ippolito"
+       ]
+      ],
+      [
+       0,
+       "michael-2026-film",
+       "Jaafar Jackson",
+       [
+        "jaafar-jackson"
+       ]
+      ],
+      [
+       0,
+       "club-kid-film",
+       "Reggie Absalom",
+       [
+        "reggie-absalom"
+       ]
+      ],
+      [
+       0,
+       "josephine-2026-film",
+       "Mason Reeves",
+       [
+        "mason-reeves"
+       ]
+      ]
+     ]
+    },
+    {
+     "k": "reparto",
+     "n": "Mejor reparto (premio Gary Murray)",
+     "p": 0,
+     "e": [
+      [
+       1,
+       "the-odyssey-2026-film",
+       "",
+       []
+      ],
+      [
+       0,
+       "wild-horse-nine",
+       "",
+       []
+      ],
+      [
+       0,
+       "dune-part-three",
+       "",
+       []
+      ],
+      [
+       0,
+       "the-invite",
+       "",
+       []
+      ],
+      [
+       0,
+       "the-debut-2026-film",
+       "",
+       []
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
