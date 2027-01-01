@@ -1,0 +1,570 @@
+{
+ "awards": [
+  {
+   "id": "njfcc",
+   "ganadores": [
+    {
+     "cat": "Mejor película",
+     "film": "you-can-see-everything"
+    },
+    {
+     "cat": "Mejor dirección",
+     "film": "the-odyssey-2026-film"
+    },
+    {
+     "cat": "Mejor actor",
+     "film": "wild-horse-nine"
+    },
+    {
+     "cat": "Mejor actriz",
+     "film": "the-debut-2026-film"
+    },
+    {
+     "cat": "Mejor actor de reparto",
+     "film": "the-debut-2026-film"
+    },
+    {
+     "cat": "Mejor actriz de reparto",
+     "film": "the-invite"
+    },
+    {
+     "cat": "Mejor guion original",
+     "film": "the-debut-2026-film"
+    },
+    {
+     "cat": "Mejor guion adaptado",
+     "film": "the-invite"
+    },
+    {
+     "cat": "Mejor reparto",
+     "film": "the-invite"
+    },
+    {
+     "cat": "Mejor película internacional",
+     "film": "la-bola-negra"
+    },
+    {
+     "cat": "Mejor fotografía",
+     "film": "the-odyssey-2026-film"
+    },
+    {
+     "cat": "Mejor montaje",
+     "film": "you-can-see-everything"
+    },
+    {
+     "cat": "Mejor diseño de producción",
+     "film": "backrooms-film"
+    },
+    {
+     "cat": "Mejor banda sonora",
+     "film": "behemoth"
+    },
+    {
+     "cat": "Mejor canción",
+     "film": "the-debut-2026-film"
+    },
+    {
+     "cat": "Mejor vestuario",
+     "film": "i-love-boosters"
+    },
+    {
+     "cat": "Mejor maquillaje y peluquería",
+     "film": "digger-2026-film"
+    },
+    {
+     "cat": "Mejor sonido",
+     "film": "tuner-film"
+    },
+    {
+     "cat": "Mejores efectos visuales",
+     "film": "godzilla-minus-zero"
+    },
+    {
+     "cat": "Mejor película de animación",
+     "film": "wildwood-film"
+    },
+    {
+     "cat": "Mejor documental",
+     "film": "you-can-see-everything"
+    },
+    {
+     "cat": "Mejores especialistas y acción",
+     "film": "the-furious"
+    },
+    {
+     "cat": "Mejor interpretación revelación",
+     "film": "obsession-2025-film"
+    },
+    {
+     "cat": "Mejor dirección novel",
+     "film": "club-kid-film"
+    },
+    {
+     "cat": "Mejor interpretación animal",
+     "film": "you-can-see-everything"
+    },
+    {
+     "cat": "Mejor representación LGBTQIA+",
+     "film": "teenage-sex-and-death-at-camp-miasma"
+    },
+    {
+     "cat": "Mejor representación de Nueva Jersey",
+     "film": "the-debut-2026-film"
+    }
+   ]
+  },
+  {
+   "id": "ofcc",
+   "d": "2026-12-31",
+   "nominados": [
+    {
+     "k": "pelicula",
+     "n": "Mejor película",
+     "p": 0,
+     "e": [
+      [
+       1,
+       "you-can-see-everything",
+       "",
+       []
+      ]
+     ]
+    },
+    {
+     "k": "top10",
+     "n": "Diez mejores películas",
+     "p": 0,
+     "e": [
+      [
+       2,
+       "you-can-see-everything",
+       "",
+       []
+      ],
+      [
+       2,
+       "the-odyssey-2026-film",
+       "",
+       []
+      ],
+      [
+       2,
+       "project-hail-mary-film",
+       "",
+       []
+      ],
+      [
+       2,
+       "the-invite",
+       "",
+       []
+      ],
+      [
+       2,
+       "wild-horse-nine",
+       "",
+       []
+      ],
+      [
+       2,
+       "the-debut-2026-film",
+       "",
+       []
+      ],
+      [
+       2,
+       "digger-2026-film",
+       "",
+       []
+      ],
+      [
+       2,
+       "28-years-later-the-bone-temple",
+       "",
+       []
+      ],
+      [
+       2,
+       "nirvanna-the-band-the-show-the-movie",
+       "",
+       []
+      ],
+      [
+       2,
+       "fjord-film",
+       "",
+       []
+      ]
+     ]
+    },
+    {
+     "k": "direccion",
+     "n": "Mejor dirección",
+     "p": 1,
+     "e": [
+      [
+       1,
+       "the-odyssey-2026-film",
+       "Christopher Nolan",
+       [
+        "christopher-nolan"
+       ]
+      ],
+      [
+       0,
+       "you-can-see-everything",
+       "Nathan Fielder y Lance Oppenheim",
+       [
+        "nathan-fielder",
+        "lance-oppenheim"
+       ]
+      ]
+     ]
+    },
+    {
+     "k": "actor",
+     "n": "Mejor actor",
+     "p": 1,
+     "e": [
+      [
+       1,
+       "wild-horse-nine",
+       "John Malkovich",
+       [
+        "john-malkovich"
+       ]
+      ],
+      [
+       0,
+       "digger-2026-film",
+       "Tom Cruise",
+       [
+        "tom-cruise"
+       ]
+      ]
+     ]
+    },
+    {
+     "k": "actriz",
+     "n": "Mejor actriz",
+     "p": 1,
+     "e": [
+      [
+       1,
+       "the-debut-2026-film",
+       "Julianne Moore",
+       [
+        "julianne-moore"
+       ]
+      ],
+      [
+       0,
+       "obsession-2025-film",
+       "Inde Navarrette",
+       [
+        "inde-navarrette"
+       ]
+      ]
+     ]
+    },
+    {
+     "k": "actorsec",
+     "n": "Mejor actor de reparto",
+     "p": 1,
+     "e": [
+      [
+       1,
+       "the-debut-2026-film",
+       "Paul Giamatti",
+       [
+        "paul-giamatti"
+       ]
+      ],
+      [
+       0,
+       "wild-horse-nine",
+       "Sam Rockwell",
+       [
+        "sam-rockwell"
+       ]
+      ]
+     ]
+    },
+    {
+     "k": "actrizsec",
+     "n": "Mejor actriz de reparto",
+     "p": 1,
+     "e": [
+      [
+       1,
+       "you-can-see-everything",
+       "Amanda Seyfried",
+       [
+        "amanda-seyfried"
+       ]
+      ],
+      [
+       0,
+       "the-odyssey-2026-film",
+       "Samantha Morton",
+       [
+        "samantha-morton"
+       ]
+      ]
+     ]
+    },
+    {
+     "k": "guionor",
+     "n": "Mejor guion original",
+     "p": 0,
+     "e": [
+      [
+       1,
+       "wild-horse-nine",
+       "Martin McDonagh",
+       []
+      ],
+      [
+       0,
+       "the-debut-2026-film",
+       "Jesse Eisenberg",
+       []
+      ]
+     ]
+    },
+    {
+     "k": "guionad",
+     "n": "Mejor guion adaptado",
+     "p": 0,
+     "e": [
+      [
+       1,
+       "project-hail-mary-film",
+       "Drew Goddard",
+       []
+      ],
+      [
+       0,
+       "the-odyssey-2026-film",
+       "Christopher Nolan",
+       []
+      ]
+     ]
+    },
+    {
+     "k": "reparto",
+     "n": "Mejor reparto",
+     "p": 0,
+     "e": [
+      [
+       1,
+       "the-odyssey-2026-film",
+       "",
+       []
+      ],
+      [
+       0,
+       "the-invite",
+       "",
+       []
+      ]
+     ]
+    },
+    {
+     "k": "documental",
+     "n": "Mejor documental",
+     "p": 0,
+     "e": [
+      [
+       1,
+       "you-can-see-everything",
+       "",
+       []
+      ],
+      [
+       0,
+       "naza-film",
+       "",
+       []
+      ]
+     ]
+    },
+    {
+     "k": "internacional",
+     "n": "Mejor película internacional",
+     "p": 0,
+     "e": [
+      [
+       1,
+       "fjord-film",
+       "",
+       []
+      ],
+      [
+       0,
+       "possible-love",
+       "",
+       []
+      ]
+     ]
+    },
+    {
+     "k": "animacion",
+     "n": "Mejor película de animación",
+     "p": 0,
+     "e": [
+      [
+       1,
+       "wildwood-film",
+       "",
+       []
+      ],
+      [
+       0,
+       "coyote-vs-acme",
+       "",
+       []
+      ]
+     ]
+    },
+    {
+     "k": "primera",
+     "n": "Mejor ópera prima",
+     "p": 1,
+     "e": [
+      [
+       1,
+       "backrooms-film",
+       "Kane Parsons",
+       [
+        "kane-parsons"
+       ]
+      ],
+      [
+       0,
+       "club-kid-film",
+       "Jordan Firstman",
+       [
+        "jordan-firstman"
+       ]
+      ]
+     ]
+    },
+    {
+     "k": "musica",
+     "n": "Mejor banda sonora",
+     "p": 0,
+     "e": [
+      [
+       1,
+       "behemoth",
+       "The Behemoth! Collective",
+       []
+      ],
+      [
+       0,
+       "the-odyssey-2026-film",
+       "Ludwig Göransson",
+       []
+      ]
+     ]
+    },
+    {
+     "k": "fotografia",
+     "n": "Mejor fotografía",
+     "p": 0,
+     "e": [
+      [
+       1,
+       "the-odyssey-2026-film",
+       "Hoyte van Hoytema",
+       []
+      ],
+      [
+       0,
+       "project-hail-mary-film",
+       "Greig Fraser",
+       []
+      ]
+     ]
+    },
+    {
+     "k": "montaje",
+     "n": "Mejor montaje",
+     "p": 0,
+     "e": [
+      [
+       1,
+       "you-can-see-everything",
+       "Adam Locke-Norton",
+       []
+      ],
+      [
+       0,
+       "the-odyssey-2026-film",
+       "Jennifer Lame",
+       []
+      ]
+     ]
+    },
+    {
+     "k": "sonido",
+     "n": "Mejor sonido",
+     "p": 0,
+     "e": [
+      [
+       1,
+       "the-odyssey-2026-film",
+       "Willie Burton, Craig Henighan, Gary A. Rizzo y Kevin O'Connell",
+       []
+      ],
+      [
+       0,
+       "project-hail-mary-film",
+       "Erik Aadahl, Ethan Van der Ryn, Michael Semanick, Juan Peralta y Stuart Wilson",
+       []
+      ]
+     ]
+    },
+    {
+     "k": "stunts",
+     "n": "Mejores especialistas y acción",
+     "p": 0,
+     "e": [
+      [
+       1,
+       "the-odyssey-2026-film",
+       "",
+       []
+      ],
+      [
+       0,
+       "the-furious",
+       "",
+       []
+      ]
+     ]
+    },
+    {
+     "k": "animal",
+     "n": "Mejor interpretación animal",
+     "p": 1,
+     "e": [
+      [
+       1,
+       "heart-of-the-beast",
+       "Uber",
+       []
+      ],
+      [
+       0,
+       "the-odyssey-2026-film",
+       "Sawyer (Argos)",
+       []
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
